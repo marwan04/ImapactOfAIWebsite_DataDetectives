@@ -52,9 +52,9 @@ function Home() {
           <article className="visualization-card">
             <span className="visualization-number">01</span>
             <h3>Visualization 01</h3>
-            <p>Topic and dataset to be announced.</p>
+              <p><a href="/ImapactOfAIWebsite_DataDetectives/Visualization01">View visualizations #1</a></p>
             <span className="visualization-status">
-              Coming soon
+              2026/11/30
             </span>
           </article>
 
