@@ -30,8 +30,9 @@ function PlotlyChart({ figure }) {
       figure.layout?.barmode === 'stack'
         ? figure.data.map((trace) => {
             if (trace.type !== 'bar') return trace;
-            const { offsetgroup, ...rest } = trace;
-            return rest;
+            const cleanedTrace = { ...trace };
+            delete cleanedTrace.offsetgroup;
+            return cleanedTrace;
           })
         : figure.data;
 
