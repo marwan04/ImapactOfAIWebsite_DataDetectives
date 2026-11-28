@@ -1,0 +1,59 @@
+
+{
+  "data": [
+    {
+      "type": "bar",
+      "name": "Instagram",
+      "x": ["AI labeled", "AI tool specified", "Prompt provided"],
+      "y": [13.43, 40.30, 3.73],
+      "customdata": [18, 54, 5],
+      "marker": { "color": "#6366F1" },
+      "texttemplate": "%{y:.1f}%",
+      "textposition": "outside",
+      "cliponaxis": false,
+      "hovertemplate": "<b>Instagram</b><br>%{x}<br>%{y:.1f}% (%{customdata} of 134 posts)<extra></extra>"
+    },
+    {
+      "type": "bar",
+      "name": "TikTok",
+      "x": ["AI labeled", "AI tool specified", "Prompt provided"],
+      "y": [65.32, 16.76, 5.78],
+      "customdata": [113, 29, 10],
+      "marker": { "color": "#14B8A6" },
+      "texttemplate": "%{y:.1f}%",
+      "textposition": "outside",
+      "cliponaxis": false,
+      "hovertemplate": "<b>TikTok</b><br>%{x}<br>%{y:.1f}% (%{customdata} of 173 posts)<extra></extra>"
+    }
+  ],
+  "layout": {
+    "title": {
+      "text": "AI Disclosure: Instagram vs. TikTok",
+      "font": { "size": 20 }
+    },
+    "barmode": "group",
+    "height": 480,
+    "margin": { "l": 70, "r": 35, "t": 100, "b": 85 },
+    "paper_bgcolor": "rgba(0,0,0,0)",
+    "plot_bgcolor": "rgba(0,0,0,0)",
+    "font": { "family": "Arial, sans-serif", "color": "#334155" },
+    "xaxis": {
+      "showgrid": false,
+      "automargin": true
+    },
+    "yaxis": {
+      "title": "Percentage of posts",
+      "range": [0, 80],
+      "ticksuffix": "%",
+      "gridcolor": "#E2E8F0",
+      "zeroline": false
+    },
+    "legend": {
+      "orientation": "h",
+      "x": 0.5,
+      "xanchor": "center",
+      "y": 1.12
+    },
+    "hovermode": "closest"
+  }
+}

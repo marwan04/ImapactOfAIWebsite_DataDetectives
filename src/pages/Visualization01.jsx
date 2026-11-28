@@ -4,7 +4,7 @@ import Plotly from 'plotly.js-dist-min';
 import botCompletenessWaffle from '../data/chart_bot_completeness_waffle.json';
 import botCompletenessDonut from '../data/chart_bot_completeness.json';
 import engagementProfile from '../data/chart_engagement_profile.json';
-import languageDistribution from '../data/chart_language_distribution.json';
+import disclosurePlatform from '../data/chart_ai_disclosure_platform.json';
 import sourceShare from '../data/chart_source_share.json';
 import topLocations from '../data/plot (1).json';
 import correlationHeatmap from '../data/plot.json';
@@ -13,7 +13,7 @@ const CHARTS = [
   { id: 'bot-waffle', figure: botCompletenessWaffle },
   { id: 'bot-donut', figure: botCompletenessDonut },
   { id: 'engagement-profile', figure: engagementProfile },
-  { id: 'language-distribution', figure: languageDistribution },
+  { id: 'disclosure-platform', figure: disclosurePlatform },
   { id: 'source-share', figure: sourceShare },
   { id: 'top-locations', figure: topLocations },
   { id: 'correlation-heatmap', figure: correlationHeatmap },
