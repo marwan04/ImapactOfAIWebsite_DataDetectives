@@ -173,10 +173,33 @@ function ChartCard({ chart, index }) {
   const [view, setView] = useState('percentage');
   const [selectedWaffle, setSelectedWaffle] = useState(null);
   const [selectedCredibility, setSelectedCredibility] = useState('all');
+  const [selectedAgeGroup, setSelectedAgeGroup] = useState('all');
 
   const isPlatformChart = chart.id === 'disclosure-platform';
   const isWaffle = chart.id === 'ai-disclosure-waffle';
   const isCredibilityChart = chart.id === 'ai-label-credibility';
+  const isAgeChart = chart.id === 'ai-trust-by-age';
+
+  const ageSummary = useMemo(() => {
+    if (!isAgeChart || selectedAgeGroup === 'all') return null;
+
+    const trace = chart.figure.data[0];
+    const rowIndex = trace.y.indexOf(selectedAgeGroup);
+    if (rowIndex === -1) return null;
+
+    // The original heatmap customdata supplies counts and denominators.
+    const cells = trace.customdata[rowIndex];
+    const counts = cells.map((cell) => cell[0]);
+    const total = cells[0][1];
+
+    return {
+      age: selectedAgeGroup.replace(/ \\(n=\\d+\\)$/, ''),
+      total,
+      trust: counts[3] + counts[4],
+      neutral: counts[2],
+      distrust: counts[0] + counts[1],
+    };
+  }, [chart.figure, isAgeChart, selectedAgeGroup]);
 
   const displayedFigure = useMemo(() => {
     if (isWaffle && selectedWaffle !== null) {
@@ -204,6 +227,76 @@ function ChartCard({ chart, index }) {
             text: highlighted ? trace.text : [],
           };
         }),
+      };
+    }
+
+    if (isAgeChart) {
+      const sourceTrace = chart.figure.data[0];
+      const showCounts = view === 'count';
+      const selectedRow = sourceTrace.y.indexOf(selectedAgeGroup);
+      const counts = sourceTrace.customdata.map((row) =>
+        row.map((cell) => cell[0])
+      );
+
+      const trace = showCounts
+        ? {
+            ...sourceTrace,
+            z: counts,
+            zmin: 0,
+            zmax: Math.ceil(Math.max(...counts.flat()) / 10) * 10,
+            texttemplate: '%{z:.0f}',
+            colorbar: {
+              ...sourceTrace.colorbar,
+              title: { text: 'Respondents', side: 'right' },
+              ticksuffix: '',
+            },
+            customdata: sourceTrace.customdata.map((row, i) =>
+              row.map((cell, j) => [
+                cell[0],
+                cell[1],
+                sourceTrace.z[i][j],
+              ])
+            ),
+            hovertemplate:
+              '<b>Age: %{y}</b><br>' +
+              'Trust: %{x}<br>' +
+              '%{z:.0f} of %{customdata[1]} respondents<br>' +
+              '%{customdata[2]:.1f}% of age group' +
+              '<extra></extra>',
+          }
+        : sourceTrace;
+
+      return {
+        ...chart.figure,
+        data: [trace],
+        layout: {
+          ...chart.figure.layout,
+          // A shape placed on the categorical y-axis outlines the row.
+          shapes: [
+            ...(chart.figure.layout.shapes ?? []),
+            ...(selectedRow < 0
+              ? []
+              : [{
+                  type: 'rect',
+                  xref: 'paper',
+                  x0: 0,
+                  x1: 1,
+                  yref: 'y',
+                  y0: selectedRow - 0.5,
+                  y1: selectedRow + 0.5,
+                  line: { color: '#1D4ED8', width: 3 },
+                  fillcolor: 'rgba(0,0,0,0)',
+                  layer: 'above',
+                }]),
+          ],
+          annotations: showCounts
+            ? chart.figure.layout.annotations.map((annotation) => ({
+                ...annotation,
+                text:
+                  'Cell labels show counts; age groups differ in size (n=514)',
+              }))
+            : chart.figure.layout.annotations,
+        },
       };
     }
 
@@ -245,7 +338,17 @@ function ChartCard({ chart, index }) {
         },
       },
     };
-  }, [chart.figure, isPlatformChart, isWaffle, isCredibilityChart, selectedWaffle, selectedCredibility, view]);
+  }, [
+    chart.figure,
+    isPlatformChart,
+    isWaffle,
+    isCredibilityChart,
+    isAgeChart,
+    selectedWaffle,
+    selectedCredibility,
+    selectedAgeGroup,
+    view,
+  ]);
 
   return (
     <article className="viz-card" id={chart.id}>
@@ -343,6 +446,76 @@ function ChartCard({ chart, index }) {
             </div>
             <p className="viz-credibility-selection" aria-live="polite">
               {CREDIBILITY_SELECTION_DESCRIPTIONS[selectedCredibility]}
+            </p>
+          </div>
+        )}
+
+        {isAgeChart && (
+          <div className="viz-age-controls">
+            <label htmlFor={`age-group-${chart.id}`}>
+              Focus on an age group
+            </label>
+            <select
+              id={`age-group-${chart.id}`}
+              value={selectedAgeGroup}
+              onChange={(event) => setSelectedAgeGroup(event.target.value)}
+            >
+              <option value="all">All age groups</option>
+              {chart.figure.data[0].y.map((ageLabel) => (
+                <option key={ageLabel} value={ageLabel}>
+                  {ageLabel}
+                </option>
+              ))}
+            </select>
+
+            <p className="viz-age-controls-label">Display values as:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Age heatmap measurement"
+            >
+              <button
+                type="button"
+                aria-pressed={view === 'percentage'}
+                onClick={() => setView('percentage')}
+              >
+                Percentage
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 'count'}
+                onClick={() => setView('count')}
+              >
+                Respondent count
+              </button>
+            </div>
+
+            <div className="viz-age-summary" aria-live="polite">
+              {ageSummary ? (
+                <>
+                  <strong>{ageSummary.age} · {ageSummary.total} respondents</strong>
+                  <span>
+                    Mostly/fully trust: {ageSummary.trust} (
+                    {(100 * ageSummary.trust / ageSummary.total).toFixed(1)}%)
+                  </span>
+                  <span>
+                    Neutral: {ageSummary.neutral} (
+                    {(100 * ageSummary.neutral / ageSummary.total).toFixed(1)}%)
+                  </span>
+                  <span>
+                    Mostly/fully distrust: {ageSummary.distrust} (
+                    {(100 * ageSummary.distrust / ageSummary.total).toFixed(1)}%)
+                  </span>
+                </>
+              ) : (
+                <span>
+                  Select an age group to compare trust, neutral, and distrust responses.
+                </span>
+              )}
+            </div>
+            <p className="viz-age-footnote">
+              Percentages are within each age group; counts are sample sizes,
+              not directly comparable across groups.
             </p>
           </div>
         )}
