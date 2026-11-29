@@ -341,3 +341,24 @@
   font-weight: 400;
   color: #64748b;
 }
+
+/* AI labels and credibility: response highlighting */
+.viz-credibility-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.viz-credibility-controls > p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #51627d;
+}
+
+.viz-credibility-controls .viz-credibility-selection {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #64748b;
+}
