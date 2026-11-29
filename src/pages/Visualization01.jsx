@@ -4,6 +4,10 @@ import Plotly from 'plotly.js-dist-min';
 import './Visualization01.css';
 
 import botCompletenessWaffle from '../data/chart_bot_completeness_waffle.json';
+import {
+  createInteractiveBotProfileWaffle,
+  getBotProfileCategories,
+} from '../charts/botProfileWaffleInteractive';
 import engagementProfile from '../data/chart_engagement_profile.json';
 import languageDistribution from '../data/chart_language_distribution.json';
 import {
@@ -220,6 +224,7 @@ function ChartCard({ chart, index }) {
   const [selectedSkepticism, setSelectedSkepticism] = useState('all');
   const [languageView, setLanguageView] = useState('all');
   const [selectedLanguage, setSelectedLanguage] = useState('all');
+  const [selectedBotProfile, setSelectedBotProfile] = useState(null);
 
   const isPlatformChart = chart.id === 'disclosure-platform';
   const isWaffle = chart.id === 'ai-disclosure-waffle';
@@ -227,6 +232,7 @@ function ChartCard({ chart, index }) {
   const isAgeChart = chart.id === 'ai-trust-by-age';
   const isSkepticismChart = chart.id === 'ai-label-skepticism';
   const isLanguageChart = chart.id === 'language-distribution';
+  const isBotProfileChart = chart.id === 'bot-waffle';
 
   const ageSummary = useMemo(() => {
     if (!isAgeChart || selectedAgeGroup === 'all') return null;
@@ -282,7 +288,15 @@ function ChartCard({ chart, index }) {
     [chart.figure, isLanguageChart]
   );
 
+  const botProfileCategories = useMemo(
+    () => isBotProfileChart ? getBotProfileCategories(chart.figure) : [],
+    [chart.figure, isBotProfileChart]
+  );
+
   const displayedFigure = useMemo(() => {
+    if (isBotProfileChart) {
+      return createInteractiveBotProfileWaffle(chart.figure, selectedBotProfile);
+    }
     if (isLanguageChart) {
       return createInteractiveLanguageFigure(chart.figure, {
         nonEnglishOnly: languageView === 'non-english',
@@ -485,6 +499,8 @@ function ChartCard({ chart, index }) {
     isAgeChart,
     isSkepticismChart,
     isLanguageChart,
+    isBotProfileChart,
+    selectedBotProfile,
     languageView,
     selectedLanguage,
     selectedWaffle,
@@ -772,6 +788,81 @@ function ChartCard({ chart, index }) {
               {' '}The export contains bot-language data for English only.
               Other bot-language values are not recorded in this chart.
               These samples do not represent all human or bot accounts.
+            </p>
+          </div>
+        )}
+
+        {isBotProfileChart && (
+          <div className="viz-bot-profile-controls">
+            <p>Highlight a profile category:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Bot profile category highlighting"
+            >
+              <button
+                type="button"
+                aria-pressed={selectedBotProfile === null}
+                onClick={() => setSelectedBotProfile(null)}
+              >
+                Show all
+              </button>
+              {botProfileCategories.map((category) => (
+                <button
+                  type="button"
+                  key={category.index}
+                  aria-pressed={selectedBotProfile === category.index}
+                  onClick={() => setSelectedBotProfile(category.index)}
+                >
+                  {category.label}
+                </button>
+              ))}
+            </div>
+
+            <div className="viz-bot-profile-legend">
+              {botProfileCategories.map((category) => (
+                <div
+                  className={
+                    selectedBotProfile !== null &&
+                    selectedBotProfile !== category.index
+                      ? 'viz-bot-profile-legend-item is-muted'
+                      : 'viz-bot-profile-legend-item'
+                  }
+                  key={category.index}
+                >
+                  <span
+                    className="viz-bot-profile-swatch"
+                    style={{ backgroundColor: category.color }}
+                    aria-hidden="true"
+                  />
+                  <span>{category.label}</span>
+                  <strong>{category.percentage}%</strong>
+                </div>
+              ))}
+            </div>
+
+            <div className="viz-bot-profile-summary" aria-live="polite">
+              {selectedBotProfile === null ? (
+                <span>
+                  All four categories shown. Each square represents 1% of the team chart.
+                </span>
+              ) : (
+                <>
+                  <strong className="viz-bot-profile-stat">
+                    {botProfileCategories[selectedBotProfile].percentage}%
+                  </strong>
+                  <span>
+                    {botProfileCategories[selectedBotProfile].label}
+                  </span>
+                  <span>
+                    {botProfileCategories[selectedBotProfile].cells} of 100 squares
+                  </span>
+                </>
+              )}
+            </div>
+            <p className="viz-bot-profile-note">
+              Shares use the teammate’s original rounded values.
+              Raw-data reproduction is still pending.
             </p>
           </div>
         )}
