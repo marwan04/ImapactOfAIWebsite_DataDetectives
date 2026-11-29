@@ -1,30 +1,112 @@
-import { useEffect, useRef } from 'react';
+
+import { useEffect, useMemo, useRef, useState } from 'react';
 import Plotly from 'plotly.js-dist-min';
+import './Visualization01.css';
 
 import botCompletenessWaffle from '../data/chart_bot_completeness_waffle.json';
-import botCompletenessDonut from '../data/chart_bot_completeness.json';
 import engagementProfile from '../data/chart_engagement_profile.json';
-import disclosurePlatform from '../data/chart_ai_disclosure_platform.json';
 import sourceShare from '../data/chart_source_share.json';
-import topLocations from '../data/plot (1).json';
 import correlationHeatmap from '../data/plot.json';
+
+import disclosurePlatform from '../data/chart_ai_disclosure_platform.json';
 import aiDisclosureWaffle from '../charts/aiDisclosureWaffle';
 import aiLabelCredibility from '../charts/aiLabelCredibility';
 import aiTrustByAge from '../charts/aiTrustByAge';
 import aiLabelSkepticism from '../charts/aiLabelSkepticism';
 
-const CHARTS = [
-  { id: 'bot-waffle', figure: botCompletenessWaffle },
-  { id: 'bot-donut', figure: botCompletenessDonut },
-  { id: 'engagement-profile', figure: engagementProfile },
-  { id: 'disclosure-platform', figure: disclosurePlatform },
-  { id: 'ai-disclosure-waffle', figure: aiDisclosureWaffle },
-  { id: 'ai-label-credibility', figure: aiLabelCredibility },
-  { id: 'ai-trust-by-age', figure: aiTrustByAge },
-  { id: 'ai-label-skepticism', figure: aiLabelSkepticism },
-  { id: 'source-share', figure: sourceShare },
-  { id: 'top-locations', figure: topLocations },
-  { id: 'correlation-heatmap', figure: correlationHeatmap },
+const SECTIONS = [
+  {
+    id: 'transparency',
+    number: '01',
+    label: 'Transparency & Trust',
+    title: 'What happens when AI content is disclosed?',
+    description:
+      'Explore how AI-generated content is labeled, how much information creators share, and how people perceive its credibility.',
+    charts: [
+      {
+        id: 'disclosure-platform',
+        title: 'AI disclosure across platforms',
+        description:
+          'How often do sampled Instagram and TikTok posts disclose AI usage, tools, or prompts? Percentages are calculated separately for each platform.',
+        source: 'Historical AI Posts · 307 posts',
+        figure: disclosurePlatform,
+      },
+      {
+        id: 'ai-disclosure-waffle',
+        title: 'How much AI information is shared?',
+        description:
+          'Each square represents approximately 1% of sampled posts, grouped by whether zero, one, or two AI-related details were recorded.',
+        source: 'Historical AI Posts · 307 posts',
+        figure: aiDisclosureWaffle,
+      },
+      {
+        id: 'ai-label-credibility',
+        title: 'AI labels and perceived credibility',
+        description:
+          'Compare how survey respondents rated the credibility of the same image under three different AI-label presentations.',
+        source: 'AI Trust Survey · 515 respondents',
+        figure: aiLabelCredibility,
+      },
+      {
+        id: 'ai-trust-by-age',
+        title: 'Does trust differ by age?',
+        description:
+          'Explore the distribution of five trust levels within each age group. Each heatmap row is calculated independently.',
+        source: 'AI Trust Survey · 514 valid age responses',
+        figure: aiTrustByAge,
+      },
+      {
+        id: 'ai-label-skepticism',
+        title: 'Do people question labeled AI content?',
+        description:
+          'Even with an AI label, respondents report different levels of skepticism about the credibility of the content they encounter.',
+        source: 'AI Trust Survey · 515 respondents',
+        figure: aiLabelSkepticism,
+      },
+    ],
+  },
+  {
+    id: 'automation',
+    number: '02',
+    label: 'Bots & Automated Activity',
+    title: 'How do automated accounts behave?',
+    description:
+      'Explore account characteristics, posting patterns, and relationships between activity measurements in the team’s bot datasets.',
+    charts: [
+      {
+        id: 'bot-waffle',
+        title: 'Bot account profile characteristics',
+        description:
+          'A waffle chart comparing profile characteristics based on avatar type and the presence of a biography.',
+        source: 'Team chart export · Raw data verification pending',
+        figure: botCompletenessWaffle,
+      },
+      {
+        id: 'engagement-profile',
+        title: 'Replies versus original posts',
+        description:
+          'Compare the relative share of replies and original posts reported for bot and human accounts.',
+        source: 'Team chart export · Raw data verification pending',
+        figure: engagementProfile,
+      },
+      {
+        id: 'source-share',
+        title: 'Human and bot shares by tweet source',
+        description:
+          'Explore the reported distribution of bot and human accounts across posting clients. Interpret extreme values cautiously until sample counts are verified.',
+        source: 'Team chart export · Raw data verification pending',
+        figure: sourceShare,
+      },
+      {
+        id: 'correlation-heatmap',
+        title: 'Account activity and bot-score correlations',
+        description:
+          'Explore correlations between account age, activity measurements, and bot scores. Correlation does not establish causation.',
+        source: 'Team chart export · Raw data verification pending',
+        figure: correlationHeatmap,
+      },
+    ],
+  },
 ];
 
 function PlotlyChart({ figure }) {
@@ -38,6 +120,7 @@ function PlotlyChart({ figure }) {
       figure.layout?.barmode === 'stack'
         ? figure.data.map((trace) => {
             if (trace.type !== 'bar') return trace;
+
             const cleanedTrace = { ...trace };
             delete cleanedTrace.offsetgroup;
             return cleanedTrace;
@@ -46,41 +129,207 @@ function PlotlyChart({ figure }) {
 
     const layout = {
       ...figure.layout,
+      title: { text: '' },
       autosize: true,
+      width: undefined,
+      height: Math.min(figure.layout?.height ?? 480, 530),
+      margin: {
+        ...figure.layout?.margin,
+        t: 70,
+      },
+      paper_bgcolor: 'rgba(0,0,0,0)',
+      plot_bgcolor: 'rgba(0,0,0,0)',
     };
 
-    Plotly.newPlot(el, normalizedData, layout, { responsive: true });
+    Plotly.newPlot(el, normalizedData, layout, {
+      responsive: true,
+      displaylogo: false,
+      scrollZoom: false,
+    });
 
-    return () => {
-      Plotly.purge(el);
-    };
+    return () => Plotly.purge(el);
   }, [figure]);
 
+  return <div ref={containerRef} className="viz-plot" />;
+}
+
+
+function ChartCard({ chart, index }) {
+  const [view, setView] = useState('percentage');
+
+  const isPlatformChart =
+    chart.id === 'disclosure-platform';
+
+  const displayedFigure = useMemo(() => {
+    if (!isPlatformChart || view === 'percentage') {
+      return chart.figure;
+    }
+
+    return {
+      ...chart.figure,
+      data: chart.figure.data.map((trace) => {
+        const total = trace.name === 'Instagram' ? 134 : 173;
+
+        return {
+          ...trace,
+
+          // Switch bar heights from percentages to counts.
+          y: trace.customdata,
+
+          // Keep the original percentages for tooltips.
+          customdata: trace.y,
+
+          texttemplate: '%{y}',
+          hovertemplate:
+            `<b>${trace.name}</b><br>` +
+            '%{x}<br>' +
+            `%{y} of ${total} posts<br>` +
+            '%{customdata:.1f}% of platform posts' +
+            '<extra></extra>',
+        };
+      }),
+
+      layout: {
+        ...chart.figure.layout,
+        yaxis: {
+          ...chart.figure.layout.yaxis,
+          title: 'Number of posts',
+          range: [0, 130],
+          ticksuffix: '',
+        },
+      },
+    };
+  }, [chart.figure, isPlatformChart, view]);
+
   return (
-    <div
-      ref={containerRef}
-      style={{
-        width: '100%',
-        maxWidth: figure.layout?.width ? `${figure.layout.width}px` : '100%',
-        minHeight: figure.layout?.height ? `${figure.layout.height}px` : '450px',
-      }}
-    />
+    <article className="viz-card" id={chart.id}>
+      <div className="viz-card-info">
+        <span className="viz-card-index">
+          CHART {String(index + 1).padStart(2, '0')}
+        </span>
+
+        <h3>{chart.title}</h3>
+        <p>{chart.description}</p>
+
+        {isPlatformChart && (
+          <div
+            className="viz-chart-controls"
+            role="group"
+            aria-label="Chart measurement"
+          >
+            <button
+              type="button"
+              aria-pressed={view === 'percentage'}
+              onClick={() => setView('percentage')}
+            >
+              Percentage
+            </button>
+
+            <button
+              type="button"
+              aria-pressed={view === 'count'}
+              onClick={() => setView('count')}
+            >
+              Post count
+            </button>
+          </div>
+        )}
+
+        <div className="viz-card-source">
+          <strong>Source</strong>
+          <span>{chart.source}</span>
+        </div>
+      </div>
+
+      <div className="viz-card-visual">
+        <PlotlyChart figure={displayedFigure} />
+      </div>
+    </article>
   );
 }
 
 function Visualization01() {
   return (
-    <main style={{ padding: '2rem', maxWidth: '1100px', margin: '0 auto' }}>
-      <a href="/ImapactOfAIWebsite_DataDetectives/">Back to Home</a>
-      <h1>Visualization 01</h1>
+    <main id="main-content" className="viz-page">
+      <a
+        className="viz-back"
+        href={import.meta.env.BASE_URL}
+      >
+        ← Back to home
+      </a>
 
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2.5rem', marginTop: '1.5rem' }}>
-        {CHARTS.map(({ id, figure }) => (
-          <section key={id}>
-            <PlotlyChart figure={figure} />
-          </section>
-        ))}
-      </div>
+      <header className="viz-hero">
+        <span className="viz-eyebrow">
+          DATADETECTIVES / VISUALIZATION 01
+        </span>
+
+        <h1>AI, Social Media & Trust</h1>
+
+        <p className="viz-intro">
+          How transparent is AI-generated content?
+          Do people trust it? And what can automated
+          account behavior tell us about social media?
+        </p>
+
+        <nav className="viz-navigation" aria-label="Chart sections">
+          {SECTIONS.map((section) => (
+            <a key={section.id} href={`#${section.id}`}>
+              <span>{section.number}</span>
+              {section.label}
+              <span aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
+      </header>
+
+      {SECTIONS.map((section) => (
+        <section
+          key={section.id}
+          id={section.id}
+          className="viz-section"
+          aria-labelledby={`${section.id}-title`}
+        >
+          <div className="viz-section-header">
+            <span className="viz-section-number">
+              {section.number}
+            </span>
+
+            <div>
+              <span className="viz-section-label">
+                {section.label}
+              </span>
+
+              <h2 id={`${section.id}-title`}>
+                {section.title}
+              </h2>
+
+              <p>{section.description}</p>
+            </div>
+          </div>
+
+          <div className="viz-card-list">
+            {section.charts.map((chart, index) => (
+              <ChartCard
+                key={chart.id}
+                chart={chart}
+                index={index}
+              />
+            ))}
+          </div>
+        </section>
+      ))}
+
+      <footer className="viz-page-footer">
+        <p>
+          These visualizations describe specific research
+          samples. Findings should not be generalized to
+          all social media accounts or users.
+        </p>
+
+        <a href="#main-content">
+          Back to top ↑
+        </a>
+      </footer>
     </main>
   );
 }

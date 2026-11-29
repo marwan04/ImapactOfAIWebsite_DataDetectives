@@ -1,0 +1,322 @@
+
+.viz-page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 5rem;
+  flex: 1;
+  color: #17233b;
+}
+
+.viz-back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: #002677;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.viz-back:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+
+.viz-hero {
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid #dfe6f2;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at 92% 5%,
+      #dce8ff 0,
+      transparent 40%
+    ),
+    #f6f8fc;
+}
+
+.viz-eyebrow,
+.viz-section-label,
+.viz-card-index {
+  color: #3159a1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.viz-hero h1 {
+  max-width: 850px;
+  margin: 1.2rem 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.viz-intro {
+  max-width: 720px;
+  color: #52617b;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.8;
+}
+
+.viz-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.5rem;
+}
+
+.viz-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid #d5dfef;
+  border-radius: 9px;
+  background: #fff;
+  color: #243b66;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.viz-navigation a:hover {
+  background: #e8efff;
+  transform: translateY(-2px);
+}
+
+/* Sections */
+
+.viz-section {
+  padding-top: 5rem;
+  scroll-margin-top: 2rem;
+}
+
+.viz-section-header {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.viz-section-number {
+  color: #c6d3e9;
+  font-family: 'Roboto Slab', serif;
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.viz-section h2 {
+  margin: 0.65rem 0 0.75rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.3;
+}
+
+.viz-section-header p {
+  max-width: 760px;
+  margin: 0;
+  color: #58667d;
+  line-height: 1.8;
+}
+
+/* Chart cards */
+
+.viz-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.viz-card {
+  display: grid;
+  grid-template-columns:
+    minmax(240px, 310px)
+    minmax(0, 1fr);
+  border: 1px solid #e0e6ef;
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+  scroll-margin-top: 1.5rem;
+  box-shadow: 0 5px 20px rgba(23, 45, 83, 0.035);
+}
+
+.viz-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  padding: 2rem 1.6rem;
+  background: #f8faff;
+  border-right: 1px solid #e5eaf3;
+}
+
+.viz-card-info h3 {
+  margin: 0;
+  font-size: 1.4rem;
+  line-height: 1.4;
+}
+
+.viz-card-info p {
+  margin: 0;
+  color: #5b6980;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.viz-card-source {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.5rem;
+  color: #718096;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.viz-card-source strong {
+  color: #3159a1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.viz-card-visual {
+  min-width: 0;
+  width: 100%;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.viz-plot {
+  width: 100%;
+  min-width: 0;
+}
+
+.viz-page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #dfe6ef;
+  font-size: 0.85rem;
+  color: #65738a;
+}
+
+.viz-page-footer p {
+  max-width: 740px;
+  line-height: 1.8;
+}
+
+.viz-page-footer a {
+  color: #002677;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .viz-card {
+    grid-template-columns: 1fr;
+  }
+
+  .viz-card-info {
+    border-right: none;
+    border-bottom: 1px solid #e5eaf3;
+  }
+
+  .viz-card-source {
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .viz-page {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .viz-hero {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .viz-navigation {
+    flex-direction: column;
+  }
+
+  .viz-navigation a {
+    justify-content: space-between;
+  }
+
+  .viz-section {
+    padding-top: 3.5rem;
+  }
+
+  .viz-section-header {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .viz-section-number {
+    font-size: 2.6rem;
+  }
+
+  .viz-card-info {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .viz-card-visual {
+    padding: 0.25rem;
+  }
+
+  .viz-page-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Chart interaction controls */
+.viz-chart-controls {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  padding: 0.3rem;
+  margin-top: 0.5rem;
+  border: 1px solid #dce4f0;
+  border-radius: 10px;
+  background: #edf2fa;
+}
+
+.viz-chart-controls button {
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  padding: 0.65rem 0.9rem;
+  color: #51627d;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.viz-chart-controls button:hover {
+  background: #dfe8f7;
+}
+
+.viz-chart-controls button[aria-pressed="true"] {
+  background: #002677;
+  color: #fff;
+}
+
+.viz-chart-controls button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
