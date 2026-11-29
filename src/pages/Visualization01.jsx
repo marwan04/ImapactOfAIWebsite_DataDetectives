@@ -6,6 +6,11 @@ import './Visualization01.css';
 import botCompletenessWaffle from '../data/chart_bot_completeness_waffle.json';
 import engagementProfile from '../data/chart_engagement_profile.json';
 import languageDistribution from '../data/chart_language_distribution.json';
+import {
+  createInteractiveLanguageFigure,
+  getLanguageCodes,
+  languageLabel,
+} from '../charts/languageDistributionInteractive';
 import sourceShare from '../data/chart_source_share.json';
 import correlationHeatmap from '../data/plot.json';
 
@@ -213,12 +218,15 @@ function ChartCard({ chart, index }) {
   const [selectedCredibility, setSelectedCredibility] = useState('all');
   const [selectedAgeGroup, setSelectedAgeGroup] = useState('all');
   const [selectedSkepticism, setSelectedSkepticism] = useState('all');
+  const [languageView, setLanguageView] = useState('all');
+  const [selectedLanguage, setSelectedLanguage] = useState('all');
 
   const isPlatformChart = chart.id === 'disclosure-platform';
   const isWaffle = chart.id === 'ai-disclosure-waffle';
   const isCredibilityChart = chart.id === 'ai-label-credibility';
   const isAgeChart = chart.id === 'ai-trust-by-age';
   const isSkepticismChart = chart.id === 'ai-label-skepticism';
+  const isLanguageChart = chart.id === 'language-distribution';
 
   const ageSummary = useMemo(() => {
     if (!isAgeChart || selectedAgeGroup === 'all') return null;
@@ -269,7 +277,18 @@ function ChartCard({ chart, index }) {
     };
   }, [chart.figure, isSkepticismChart, selectedSkepticism]);
 
+  const languageCodes = useMemo(
+    () => isLanguageChart ? getLanguageCodes(chart.figure) : [],
+    [chart.figure, isLanguageChart]
+  );
+
   const displayedFigure = useMemo(() => {
+    if (isLanguageChart) {
+      return createInteractiveLanguageFigure(chart.figure, {
+        nonEnglishOnly: languageView === 'non-english',
+        selectedLanguage,
+      });
+    }
     if (isWaffle && selectedWaffle !== null) {
       return {
         ...chart.figure,
@@ -465,6 +484,9 @@ function ChartCard({ chart, index }) {
     isCredibilityChart,
     isAgeChart,
     isSkepticismChart,
+    isLanguageChart,
+    languageView,
+    selectedLanguage,
     selectedWaffle,
     selectedCredibility,
     selectedAgeGroup,
@@ -695,6 +717,62 @@ function ChartCard({ chart, index }) {
                 </span>
               </div>
             )}
+          </div>
+        )}
+
+        {isLanguageChart && (
+          <div className="viz-language-controls">
+            <p>Explore languages:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Language chart filter"
+            >
+              <button
+                type="button"
+                aria-pressed={languageView === 'all'}
+                onClick={() => setLanguageView('all')}
+              >
+                All languages
+              </button>
+              <button
+                type="button"
+                aria-pressed={languageView === 'non-english'}
+                onClick={() => {
+                  setLanguageView('non-english');
+                  if (selectedLanguage === 'en') setSelectedLanguage('all');
+                }}
+              >
+                Non-English only
+              </button>
+            </div>
+            <label htmlFor={`language-focus-${chart.id}`}>
+              Highlight a language
+            </label>
+            <select
+              id={`language-focus-${chart.id}`}
+              value={selectedLanguage}
+              onChange={(event) => setSelectedLanguage(event.target.value)}
+            >
+              <option value="all">All displayed languages</option>
+              {languageCodes
+                .filter((code) =>
+                  languageView === 'all' || code !== 'en'
+                )
+                .map((code) => (
+                  <option value={code} key={code}>
+                    {languageLabel(code)}
+                  </option>
+                ))}
+            </select>
+            <p className="viz-language-note">
+              {languageView === 'all'
+                ? 'English dominates the recorded sample. Select Non-English only to examine smaller groups.'
+                : 'English is hidden from this view; original counts are unchanged.'}
+              {' '}The export contains bot-language data for English only.
+              Other bot-language values are not recorded in this chart.
+              These samples do not represent all human or bot accounts.
+            </p>
           </div>
         )}
 
