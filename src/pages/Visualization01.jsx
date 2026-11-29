@@ -169,16 +169,42 @@ const CREDIBILITY_SELECTION_DESCRIPTIONS = {
   less: 'Highlighting somewhat and much less credible responses.',
 };
 
+const SKEPTICISM_GROUPS = {
+  Never: 'low',
+  Rarely: 'low',
+  Sometimes: 'moderate',
+  Often: 'high',
+  Always: 'high',
+};
+
+const SKEPTICISM_OPTIONS = [
+  { value: 'all', label: 'Show all' },
+  { value: 'low', label: 'Never / Rarely' },
+  { value: 'moderate', label: 'Sometimes' },
+  { value: 'high', label: 'Often / Always' },
+];
+
+// Preserve each response category's hue while dimming non-selected bars.
+function mutedBarColor(hexColor) {
+  const hex = hexColor.replace('#', '');
+  const rgb = [0, 2, 4].map((offset) =>
+    parseInt(hex.slice(offset, offset + 2), 16)
+  );
+  return `rgba(${rgb.join(', ')}, 0.17)`;
+}
+
 function ChartCard({ chart, index }) {
   const [view, setView] = useState('percentage');
   const [selectedWaffle, setSelectedWaffle] = useState(null);
   const [selectedCredibility, setSelectedCredibility] = useState('all');
   const [selectedAgeGroup, setSelectedAgeGroup] = useState('all');
+  const [selectedSkepticism, setSelectedSkepticism] = useState('all');
 
   const isPlatformChart = chart.id === 'disclosure-platform';
   const isWaffle = chart.id === 'ai-disclosure-waffle';
   const isCredibilityChart = chart.id === 'ai-label-credibility';
   const isAgeChart = chart.id === 'ai-trust-by-age';
+  const isSkepticismChart = chart.id === 'ai-label-skepticism';
 
   const ageSummary = useMemo(() => {
     if (!isAgeChart || selectedAgeGroup === 'all') return null;
@@ -200,6 +226,34 @@ function ChartCard({ chart, index }) {
       distrust: counts[0] + counts[1],
     };
   }, [chart.figure, isAgeChart, selectedAgeGroup]);
+
+  const skepticismSummary = useMemo(() => {
+    if (!isSkepticismChart) return null;
+
+    const trace = chart.figure.data[0];
+    const total = trace.customdata.reduce((sum, count) => sum + count, 0);
+    const count = trace.customdata.reduce((sum, value, index) => {
+      const group = SKEPTICISM_GROUPS[trace.y[index]];
+      const included = selectedSkepticism === 'all'
+        ? group !== 'low'
+        : group === selectedSkepticism;
+      return sum + (included ? value : 0);
+    }, 0);
+
+    const descriptions = {
+      all: 'Question credibility at least sometimes',
+      low: 'Question credibility never or rarely',
+      moderate: 'Question credibility sometimes',
+      high: 'Question credibility often or always',
+    };
+
+    return {
+      total,
+      count,
+      percentage: count / total * 100,
+      description: descriptions[selectedSkepticism],
+    };
+  }, [chart.figure, isSkepticismChart, selectedSkepticism]);
 
   const displayedFigure = useMemo(() => {
     if (isWaffle && selectedWaffle !== null) {
@@ -300,6 +354,58 @@ function ChartCard({ chart, index }) {
       };
     }
 
+    if (isSkepticismChart) {
+      const source = chart.figure.data[0];
+      const counts = source.customdata;
+      const percentages = source.x;
+      const showCounts = view === 'count';
+      const total = counts.reduce((sum, count) => sum + count, 0);
+      const visible = source.y.map((label) =>
+        selectedSkepticism === 'all' ||
+        SKEPTICISM_GROUPS[label] === selectedSkepticism
+      );
+
+      return {
+        ...chart.figure,
+        data: [{
+          ...source,
+          x: showCounts ? counts : percentages,
+          customdata: showCounts ? percentages : counts,
+          marker: {
+            ...source.marker,
+            color: source.marker.color.map((color, index) =>
+              visible[index] ? color : mutedBarColor(color)
+            ),
+          },
+          text: source.y.map((label, index) =>
+            !visible[index]
+              ? ''
+              : showCounts
+                ? String(counts[index])
+                : `${percentages[index].toFixed(1)}%`
+          ),
+          texttemplate: '%{text}',
+          hovertemplate: showCounts
+            ? '<b>%{y}</b><br>' +
+              `%{x:.0f} of ${total} respondents<br>` +
+              '%{customdata:.1f}% of respondents' +
+              '<extra></extra>'
+            : source.hovertemplate,
+        }],
+        layout: {
+          ...chart.figure.layout,
+          // A dynamic takeaway is shown in the card instead.
+          annotations: [],
+          xaxis: {
+            ...chart.figure.layout.xaxis,
+            title: showCounts ? 'Number of respondents' : 'Percentage of respondents',
+            range: showCounts ? [0, 235] : [0, 47],
+            ticksuffix: showCounts ? '' : '%',
+          },
+        },
+      };
+    }
+
     if (!isPlatformChart || view === 'percentage') {
       return chart.figure;
     }
@@ -344,9 +450,11 @@ function ChartCard({ chart, index }) {
     isWaffle,
     isCredibilityChart,
     isAgeChart,
+    isSkepticismChart,
     selectedWaffle,
     selectedCredibility,
     selectedAgeGroup,
+    selectedSkepticism,
     view,
   ]);
 
@@ -517,6 +625,62 @@ function ChartCard({ chart, index }) {
               Percentages are within each age group; counts are sample sizes,
               not directly comparable across groups.
             </p>
+          </div>
+        )}
+
+        {isSkepticismChart && (
+          <div className="viz-skepticism-controls">
+            <p>Display values as:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Skepticism chart measurement"
+            >
+              <button
+                type="button"
+                aria-pressed={view === 'percentage'}
+                onClick={() => setView('percentage')}
+              >
+                Percentage
+              </button>
+              <button
+                type="button"
+                aria-pressed={view === 'count'}
+                onClick={() => setView('count')}
+              >
+                Respondent count
+              </button>
+            </div>
+
+            <p>Highlight responses:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Highlight skepticism responses"
+            >
+              {SKEPTICISM_OPTIONS.map(({ value, label }) => (
+                <button
+                  key={value}
+                  type="button"
+                  aria-pressed={selectedSkepticism === value}
+                  onClick={() => setSelectedSkepticism(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {skepticismSummary && (
+              <div className="viz-skepticism-summary" aria-live="polite">
+                <span className="viz-skepticism-stat">
+                  {skepticismSummary.percentage.toFixed(1)}%
+                </span>
+                <strong>{skepticismSummary.description}</strong>
+                <span>
+                  {skepticismSummary.count} of {skepticismSummary.total} respondents
+                </span>
+              </div>
+            )}
           </div>
         )}
 
