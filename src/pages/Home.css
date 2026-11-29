@@ -115,3 +115,44 @@
     padding: 1.5rem;
   }
 }
+
+.hero-cta,
+.visualization-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hero-cta {
+  margin-top: 1.2rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: 10px;
+  background: #002677;
+  color: #fff;
+}
+
+.hero-cta:hover {
+  background: #13439b;
+}
+
+.visualization-link {
+  margin-top: 0.5rem;
+  color: #002677;
+}
+
+.visualization-link:hover {
+  text-decoration: underline;
+}
+
+.hero-cta:focus-visible,
+.visualization-link:focus-visible {
+  outline: 3px solid #f4da40;
+  outline-offset: 4px;
+}
+
+.visualization-link + .visualization-status {
+  display: block;
+  width: fit-content;
+}
