@@ -52,3 +52,9 @@
     flex-wrap: wrap;
   }
 }
+
+.nav-links a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.35rem;
+  text-decoration-thickness: 2px;
+}
