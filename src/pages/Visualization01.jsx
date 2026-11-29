@@ -170,7 +170,7 @@ function PlotlyChart({ figure }) {
       title: { text: '' },
       autosize: true,
       width: undefined,
-      height: Math.min(figure.layout?.height ?? 480, 530),
+      height: Math.min(Math.max(figure.layout?.height ?? 500, 500), 640),
       margin: {
         ...figure.layout?.margin,
         t: 70,
@@ -590,12 +590,20 @@ function ChartCard({ chart, index }) {
   return (
     <article className="viz-card" id={chart.id}>
       <div className="viz-card-info">
-        <span className="viz-card-index">
-          CHART {String(index + 1).padStart(2, '0')}
-        </span>
+        <div className="viz-card-heading">
+          <span className="viz-card-index">
+            CHART {String(index + 1).padStart(2, '0')}
+          </span>
 
-        <h3>{chart.title}</h3>
-        <p>{chart.description}</p>
+          <h3>{chart.title}</h3>
+          <p>{chart.description}</p>
+        </div>
+
+        <div className="viz-card-visual">
+          <PlotlyChart figure={displayedFigure} />
+        </div>
+
+        <div className="viz-card-interactions">
 
         {isPlatformChart && (
           <div
@@ -1129,6 +1137,8 @@ function ChartCard({ chart, index }) {
           </div>
         )}
 
+        </div>
+
         <div className="viz-card-source">
           <strong>Source</strong>
           {chart.sourceUrl ? (
@@ -1143,10 +1153,6 @@ function ChartCard({ chart, index }) {
             <span>{chart.source}</span>
           )}
         </div>
-      </div>
-
-      <div className="viz-card-visual">
-        <PlotlyChart figure={displayedFigure} />
       </div>
     </article>
   );
