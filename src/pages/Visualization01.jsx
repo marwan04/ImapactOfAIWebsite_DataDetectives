@@ -156,11 +156,22 @@ function PlotlyChart({ figure }) {
 
 function ChartCard({ chart, index }) {
   const [view, setView] = useState('percentage');
+  const [selectedWaffle, setSelectedWaffle] = useState(null);
 
-  const isPlatformChart =
-    chart.id === 'disclosure-platform';
+  const isPlatformChart = chart.id === 'disclosure-platform';
+  const isWaffle = chart.id === 'ai-disclosure-waffle';
 
   const displayedFigure = useMemo(() => {
+    if (isWaffle && selectedWaffle !== null) {
+      return {
+        ...chart.figure,
+        data: chart.figure.data.map((trace, index) => ({
+          ...trace,
+          opacity: index === selectedWaffle ? 1 : 0.15,
+        })),
+      };
+    }
+
     if (!isPlatformChart || view === 'percentage') {
       return chart.figure;
     }
@@ -199,7 +210,7 @@ function ChartCard({ chart, index }) {
         },
       },
     };
-  }, [chart.figure, isPlatformChart, view]);
+  }, [chart.figure, isPlatformChart, isWaffle, selectedWaffle, view]);
 
   return (
     <article className="viz-card" id={chart.id}>
@@ -232,6 +243,42 @@ function ChartCard({ chart, index }) {
             >
               Post count
             </button>
+          </div>
+        )}
+
+        {isWaffle && (
+          <div className="viz-waffle-controls">
+            <p>Highlight a disclosure category:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Highlight disclosure category"
+            >
+              <button
+                type="button"
+                aria-pressed={selectedWaffle === null}
+                onClick={() => setSelectedWaffle(null)}
+              >
+                Show all
+              </button>
+              {['No details', 'One detail', 'Two details'].map(
+                (label, index) => (
+                  <button
+                    type="button"
+                    key={label}
+                    aria-pressed={selectedWaffle === index}
+                    onClick={() => setSelectedWaffle(index)}
+                  >
+                    {label}
+                  </button>
+                )
+              )}
+            </div>
+            <p className="viz-waffle-selection" aria-live="polite">
+              {selectedWaffle === null
+                ? 'Showing all disclosure categories.'
+                : `Highlighting ${['no details', 'one detail', 'two details'][selectedWaffle]}.`}
+            </p>
           </div>
         )}
 
