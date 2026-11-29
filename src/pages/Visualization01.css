@@ -123,7 +123,7 @@
   line-height: 1.8;
 }
 
-/* Chart cards */
+/* Chart cards: full-width visualizations with controls below them. */
 
 .viz-card-list {
   display: flex;
@@ -132,10 +132,7 @@
 }
 
 .viz-card {
-  display: grid;
-  grid-template-columns:
-    minmax(240px, 310px)
-    minmax(0, 1fr);
+  min-width: 0;
   border: 1px solid #e0e6ef;
   border-radius: 16px;
   background: #fff;
@@ -147,31 +144,68 @@
 .viz-card-info {
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  padding: 2rem 1.6rem;
-  background: #f8faff;
-  border-right: 1px solid #e5eaf3;
+  min-width: 0;
 }
 
-.viz-card-info h3 {
-  margin: 0;
-  font-size: 1.4rem;
+.viz-card-heading {
+  padding: 1.8rem 2rem 1.35rem;
+  background: #f8faff;
+  border-bottom: 1px solid #e5eaf3;
+}
+
+.viz-card-heading h3 {
+  margin: 0.6rem 0 0.55rem;
+  font-size: 1.45rem;
   line-height: 1.4;
 }
 
-.viz-card-info p {
+.viz-card-heading p {
+  max-width: 78ch;
   margin: 0;
   color: #5b6980;
   font-size: 0.95rem;
   line-height: 1.75;
 }
 
+.viz-card-visual {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  padding: 1.45rem clamp(0.65rem, 3vw, 2.25rem);
+}
+
+.viz-plot {
+  width: 100%;
+  min-width: 0;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.viz-card-interactions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  width: 100%;
+  padding: 1.4rem 2rem 1.6rem;
+  border-top: 1px solid #e5eaf3;
+  background: #f8faff;
+}
+
+.viz-card-interactions > * {
+  max-width: 900px;
+}
+
 .viz-card-source {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 1.5rem;
+  margin: 0;
+  padding: 1.15rem 2rem;
+  border-top: 1px solid #e5eaf3;
+  background: #f8faff;
   color: #718096;
   font-size: 0.78rem;
   line-height: 1.5;
@@ -181,20 +215,6 @@
   color: #3159a1;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-}
-
-.viz-card-visual {
-  min-width: 0;
-  width: 100%;
-  padding: 0.5rem;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.viz-plot {
-  width: 100%;
-  min-width: 0;
 }
 
 .viz-page-footer {
@@ -218,23 +238,6 @@
   color: #002677;
   font-weight: 600;
   white-space: nowrap;
-}
-
-/* Responsive */
-
-@media (max-width: 900px) {
-  .viz-card {
-    grid-template-columns: 1fr;
-  }
-
-  .viz-card-info {
-    border-right: none;
-    border-bottom: 1px solid #e5eaf3;
-  }
-
-  .viz-card-source {
-    margin-top: 0;
-  }
 }
 
 @media (max-width: 600px) {
@@ -267,12 +270,20 @@
     font-size: 2.6rem;
   }
 
-  .viz-card-info {
-    padding: 1.5rem 1.2rem;
+  .viz-card-heading {
+    padding: 1.35rem 1.2rem;
   }
 
   .viz-card-visual {
-    padding: 0.25rem;
+    padding: 0.6rem 0.2rem 1.1rem;
+  }
+
+  .viz-card-interactions {
+    padding: 1.2rem;
+  }
+
+  .viz-card-source {
+    padding: 1rem 1.2rem;
   }
 
   .viz-page-footer {
