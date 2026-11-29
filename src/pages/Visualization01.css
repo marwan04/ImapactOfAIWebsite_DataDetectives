@@ -694,3 +694,67 @@
   color: #64748b;
   line-height: 1.55;
 }
+
+/* Bot-score correlation matrix: variable focus and diagonal controls */
+.viz-correlation-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.viz-correlation-controls > p,
+.viz-correlation-controls > label {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-correlation-controls select {
+  width: 100%;
+  max-width: 21rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.viz-correlation-controls select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.viz-correlation-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.viz-correlation-stat {
+  color: #1d4ed8;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.viz-correlation-controls .viz-correlation-note {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.55;
+}
