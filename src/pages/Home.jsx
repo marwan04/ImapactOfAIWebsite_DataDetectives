@@ -1,6 +1,9 @@
 import './Home.css';
 
 function Home() {
+  // Query-based navigation works on static GitHub Pages without a server-side route.
+  const visualizationUrl = `${import.meta.env.BASE_URL}?page=visualization01`;
+
   return (
     <main id="main-content" className="home-page">
       <section className="hero" aria-labelledby="page-title">
@@ -16,6 +19,11 @@ function Home() {
         </p>
 
         <p className="hero-team">By DataDetectives</p>
+
+        <a className="hero-cta" href={visualizationUrl}>
+          Explore Visualization 01
+          <span aria-hidden="true">→</span>
+        </a>
       </section>
 
       <section className="home-section" aria-labelledby="about-title">
@@ -29,7 +37,7 @@ function Home() {
         <p>
           This project explores the impact of AI through
           publicly available data. As the project develops,
-          we will create interactive visualizations that
+          we create interactive visualizations that
           communicate meaningful insights and make complex
           information easier to understand.
         </p>
@@ -51,10 +59,17 @@ function Home() {
         <div className="visualization-grid">
           <article className="visualization-card">
             <span className="visualization-number">01</span>
-            <h3>Visualization 01</h3>
-            <p>Topic and dataset to be announced.</p>
+            <h3>AI, Social Media &amp; Trust</h3>
+            <p>
+              Explore interactive charts about AI transparency, trust,
+              and automated social media activity.
+            </p>
+            <a className="visualization-link" href={visualizationUrl}>
+              Explore Visualization 01
+              <span aria-hidden="true">→</span>
+            </a>
             <span className="visualization-status">
-              Coming soon
+              Available
             </span>
           </article>
 

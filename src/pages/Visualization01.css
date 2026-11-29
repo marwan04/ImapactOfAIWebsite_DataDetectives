@@ -1,0 +1,771 @@
+
+.viz-page {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem 2rem 5rem;
+  flex: 1;
+  color: #17233b;
+}
+
+.viz-back {
+  display: inline-block;
+  margin-bottom: 2rem;
+  color: #002677;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.viz-back:hover {
+  text-decoration: underline;
+}
+
+/* Hero */
+
+.viz-hero {
+  padding: clamp(2rem, 5vw, 4rem);
+  border: 1px solid #dfe6f2;
+  border-radius: 20px;
+  background:
+    radial-gradient(
+      circle at 92% 5%,
+      #dce8ff 0,
+      transparent 40%
+    ),
+    #f6f8fc;
+}
+
+.viz-eyebrow,
+.viz-section-label,
+.viz-card-index {
+  color: #3159a1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.viz-hero h1 {
+  max-width: 850px;
+  margin: 1.2rem 0;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+}
+
+.viz-intro {
+  max-width: 720px;
+  color: #52617b;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.8;
+}
+
+.viz-navigation {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  margin-top: 2.5rem;
+}
+
+.viz-navigation a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid #d5dfef;
+  border-radius: 9px;
+  background: #fff;
+  color: #243b66;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.viz-navigation a:hover {
+  background: #e8efff;
+  transform: translateY(-2px);
+}
+
+/* Sections */
+
+.viz-section {
+  padding-top: 5rem;
+  scroll-margin-top: 2rem;
+}
+
+.viz-section-header {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 2.5rem;
+}
+
+.viz-section-number {
+  color: #c6d3e9;
+  font-family: 'Roboto Slab', serif;
+  font-size: 3.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.viz-section h2 {
+  margin: 0.65rem 0 0.75rem;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1.3;
+}
+
+.viz-section-header p {
+  max-width: 760px;
+  margin: 0;
+  color: #58667d;
+  line-height: 1.8;
+}
+
+/* Chart cards: full-width visualizations with controls below them. */
+
+.viz-card-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.viz-card {
+  min-width: 0;
+  border: 1px solid #e0e6ef;
+  border-radius: 16px;
+  background: #fff;
+  overflow: hidden;
+  scroll-margin-top: 1.5rem;
+  box-shadow: 0 5px 20px rgba(23, 45, 83, 0.035);
+}
+
+.viz-card-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.viz-card-heading {
+  padding: 1.8rem 2rem 1.35rem;
+  background: #f8faff;
+  border-bottom: 1px solid #e5eaf3;
+}
+
+.viz-card-heading h3 {
+  margin: 0.6rem 0 0.55rem;
+  font-size: 1.45rem;
+  line-height: 1.4;
+}
+
+.viz-card-heading p {
+  max-width: 78ch;
+  margin: 0;
+  color: #5b6980;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.viz-card-visual {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  width: 100%;
+  padding: 1.45rem clamp(0.65rem, 3vw, 2.25rem);
+}
+
+.viz-plot {
+  width: 100%;
+  min-width: 0;
+  max-width: 1080px;
+  margin: 0 auto;
+}
+
+.viz-card-interactions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  width: 100%;
+  padding: 1.4rem 2rem 1.6rem;
+  border-top: 1px solid #e5eaf3;
+  background: #f8faff;
+}
+
+.viz-card-interactions > * {
+  max-width: 900px;
+}
+
+.viz-card-source {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 1.15rem 2rem;
+  border-top: 1px solid #e5eaf3;
+  background: #f8faff;
+  color: #718096;
+  font-size: 0.78rem;
+  line-height: 1.5;
+}
+
+.viz-card-source strong {
+  color: #3159a1;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.viz-page-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  margin-top: 5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #dfe6ef;
+  font-size: 0.85rem;
+  color: #65738a;
+}
+
+.viz-page-footer p {
+  max-width: 740px;
+  line-height: 1.8;
+}
+
+.viz-page-footer a {
+  color: #002677;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+@media (max-width: 600px) {
+  .viz-page {
+    padding: 1.5rem 1rem 3rem;
+  }
+
+  .viz-hero {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .viz-navigation {
+    flex-direction: column;
+  }
+
+  .viz-navigation a {
+    justify-content: space-between;
+  }
+
+  .viz-section {
+    padding-top: 3.5rem;
+  }
+
+  .viz-section-header {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  .viz-section-number {
+    font-size: 2.6rem;
+  }
+
+  .viz-card-heading {
+    padding: 1.35rem 1.2rem;
+  }
+
+  .viz-card-visual {
+    padding: 0.6rem 0.2rem 1.1rem;
+  }
+
+  .viz-card-interactions {
+    padding: 1.2rem;
+  }
+
+  .viz-card-source {
+    padding: 1rem 1.2rem;
+  }
+
+  .viz-page-footer {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Chart interaction controls */
+.viz-chart-controls {
+  display: inline-flex;
+  align-self: flex-start;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+  padding: 0.3rem;
+  margin-top: 0.5rem;
+  border: 1px solid #dce4f0;
+  border-radius: 10px;
+  background: #edf2fa;
+}
+
+.viz-chart-controls button {
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  padding: 0.65rem 0.9rem;
+  color: #51627d;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+
+.viz-chart-controls button:hover {
+  background: #dfe8f7;
+}
+
+.viz-chart-controls button[aria-pressed="true"] {
+  background: #002677;
+  color: #fff;
+}
+
+.viz-chart-controls button:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+/* AI disclosure waffle: category highlighting */
+.viz-waffle-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.viz-waffle-controls > p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #51627d;
+}
+
+.viz-waffle-controls .viz-waffle-selection {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #64748b;
+}
+
+/* AI labels and credibility: response highlighting */
+.viz-credibility-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.viz-credibility-controls > p {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #51627d;
+}
+
+.viz-credibility-controls .viz-credibility-selection {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: #64748b;
+}
+
+/* Age/trust heatmap: accessible filters and selected-group summary */
+.viz-age-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.viz-age-controls label,
+.viz-age-controls .viz-age-controls-label {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-age-controls select {
+  width: 100%;
+  max-width: 21rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.viz-age-controls select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.viz-age-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.viz-age-summary strong {
+  color: #1d4ed8;
+}
+
+.viz-age-controls .viz-age-footnote {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #64748b;
+}
+
+/* Skepticism chart: selection and summary */
+.viz-skepticism-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.viz-skepticism-controls > p {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-skepticism-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.viz-skepticism-summary strong {
+  color: #1d4ed8;
+}
+
+.viz-skepticism-stat {
+  color: #1d4ed8;
+  font-weight: 700;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+/* Grouped language chart controls */
+.viz-language-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.viz-language-controls > p,
+.viz-language-controls > label {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-language-controls select {
+  width: 100%;
+  max-width: 21rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.viz-language-controls select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.viz-language-controls .viz-language-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.79rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.65;
+}
+
+/* Fox8-23 bot profile waffle: category selection and readable legend */
+.viz-bot-profile-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.viz-bot-profile-controls > p {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-bot-profile-controls .viz-chart-controls {
+  align-self: stretch;
+}
+
+.viz-bot-profile-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.viz-bot-profile-legend-item {
+  display: grid;
+  grid-template-columns: 0.8rem minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+  color: #334155;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  transition: opacity 0.2s;
+}
+
+.viz-bot-profile-legend-item.is-muted {
+  opacity: 0.42;
+}
+
+.viz-bot-profile-swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 3px;
+}
+
+.viz-bot-profile-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.viz-bot-profile-summary .viz-bot-profile-stat {
+  color: #1d4ed8;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.viz-bot-profile-controls .viz-bot-profile-note {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+/* Fox8-23 engagement stacked bars: selection and comparison */
+.viz-engagement-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.viz-engagement-controls > p {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-engagement-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  margin-top: 0.6rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+
+.viz-engagement-summary .viz-engagement-stat {
+  color: #1d4ed8;
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+
+.viz-engagement-values {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  color: #334155;
+}
+
+.viz-engagement-controls .viz-engagement-note {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+/* Fox8-23 tweet-source shares: account highlighting and source selection */
+.viz-source-share-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.viz-source-share-controls > p,
+.viz-source-share-controls > label {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-source-share-controls select {
+  width: 100%;
+  max-width: 21rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.viz-source-share-controls select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.viz-source-share-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.viz-source-share-summary .viz-source-share-stat {
+  color: #1d4ed8;
+  font-size: 1.15rem;
+}
+
+.viz-source-share-controls .viz-source-share-note {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.55;
+}
+
+/* Bot-score correlation matrix: variable focus and diagonal controls */
+.viz-correlation-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.viz-correlation-controls > p,
+.viz-correlation-controls > label {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-correlation-controls select {
+  width: 100%;
+  max-width: 21rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.viz-correlation-controls select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.viz-correlation-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.viz-correlation-stat {
+  color: #1d4ed8;
+  font-size: 1.65rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.viz-correlation-controls .viz-correlation-note {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.55;
+}
