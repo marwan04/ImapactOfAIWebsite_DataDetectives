@@ -9,6 +9,10 @@ import {
   getBotProfileCategories,
 } from '../charts/botProfileWaffleInteractive';
 import engagementProfile from '../data/chart_engagement_profile.json';
+import {
+  createInteractiveEngagementFigure,
+  getEngagementComparison,
+} from '../charts/engagementProfileInteractive';
 import languageDistribution from '../data/chart_language_distribution.json';
 import {
   createInteractiveLanguageFigure,
@@ -225,6 +229,7 @@ function ChartCard({ chart, index }) {
   const [languageView, setLanguageView] = useState('all');
   const [selectedLanguage, setSelectedLanguage] = useState('all');
   const [selectedBotProfile, setSelectedBotProfile] = useState(null);
+  const [selectedEngagement, setSelectedEngagement] = useState('all');
 
   const isPlatformChart = chart.id === 'disclosure-platform';
   const isWaffle = chart.id === 'ai-disclosure-waffle';
@@ -233,6 +238,7 @@ function ChartCard({ chart, index }) {
   const isSkepticismChart = chart.id === 'ai-label-skepticism';
   const isLanguageChart = chart.id === 'language-distribution';
   const isBotProfileChart = chart.id === 'bot-waffle';
+  const isEngagementChart = chart.id === 'engagement-profile';
 
   const ageSummary = useMemo(() => {
     if (!isAgeChart || selectedAgeGroup === 'all') return null;
@@ -293,7 +299,17 @@ function ChartCard({ chart, index }) {
     [chart.figure, isBotProfileChart]
   );
 
+  const engagementSummary = useMemo(
+    () => isEngagementChart
+      ? getEngagementComparison(chart.figure, selectedEngagement)
+      : null,
+    [chart.figure, isEngagementChart, selectedEngagement]
+  );
+
   const displayedFigure = useMemo(() => {
+    if (isEngagementChart) {
+      return createInteractiveEngagementFigure(chart.figure, selectedEngagement);
+    }
     if (isBotProfileChart) {
       return createInteractiveBotProfileWaffle(chart.figure, selectedBotProfile);
     }
@@ -500,6 +516,8 @@ function ChartCard({ chart, index }) {
     isSkepticismChart,
     isLanguageChart,
     isBotProfileChart,
+    isEngagementChart,
+    selectedEngagement,
     selectedBotProfile,
     languageView,
     selectedLanguage,
@@ -863,6 +881,57 @@ function ChartCard({ chart, index }) {
             <p className="viz-bot-profile-note">
               Shares use the teammate’s original rounded values.
               Raw-data reproduction is still pending.
+            </p>
+          </div>
+        )}
+
+        {isEngagementChart && (
+          <div className="viz-engagement-controls">
+            <p>Highlight post type:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Highlight engagement type"
+            >
+              {[
+                { value: 'all', label: 'Show all' },
+                { value: 'replies_pct', label: 'Replies' },
+                { value: 'original_pct', label: 'Original posts' },
+              ].map(({ value, label }) => (
+                <button
+                  type="button"
+                  key={value}
+                  aria-pressed={selectedEngagement === value}
+                  onClick={() => setSelectedEngagement(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            {engagementSummary && (
+              <div className="viz-engagement-summary" aria-live="polite">
+                <strong className="viz-engagement-stat">
+                  {engagementSummary.title}
+                </strong>
+                <span>{engagementSummary.description}</span>
+                {engagementSummary.difference !== null && (
+                  <div className="viz-engagement-values">
+                    <span>
+                      Bot accounts: {engagementSummary.bot.toFixed(1)}%
+                    </span>
+                    <span>
+                      Human accounts: {engagementSummary.human.toFixed(1)}%
+                    </span>
+                  </div>
+                )}
+              </div>
+            )}
+
+            <p className="viz-engagement-note">
+              Values are averages of per-account percentages in the
+              exported team chart, not counts of posts.
+              Each account-type bar remains stacked to 100%.
             </p>
           </div>
         )}
