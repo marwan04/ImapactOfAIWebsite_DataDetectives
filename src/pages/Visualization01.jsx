@@ -193,7 +193,7 @@ function ChartCard({ chart, index }) {
     const total = cells[0][1];
 
     return {
-      age: selectedAgeGroup.replace(/ \\(n=\\d+\\)$/, ''),
+      age: selectedAgeGroup.replace(/ \(n=\d+\)$/, ''),
       total,
       trust: counts[3] + counts[4],
       neutral: counts[2],
