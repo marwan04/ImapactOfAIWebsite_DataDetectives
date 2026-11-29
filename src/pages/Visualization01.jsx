@@ -5,6 +5,7 @@ import './Visualization01.css';
 
 import botCompletenessWaffle from '../data/chart_bot_completeness_waffle.json';
 import engagementProfile from '../data/chart_engagement_profile.json';
+import languageDistribution from '../data/chart_language_distribution.json';
 import sourceShare from '../data/chart_source_share.json';
 import correlationHeatmap from '../data/plot.json';
 
@@ -71,14 +72,15 @@ const SECTIONS = [
     label: 'Bots & Automated Activity',
     title: 'How do automated accounts behave?',
     description:
-      'Explore account characteristics, posting patterns, and relationships between activity measurements in the team’s bot datasets.',
+      'Compare characteristics of the specific Fox8-23 bot and human samples, and explore account activity correlations from a separate Kaggle dataset. These samples should not be treated as representative of all social media accounts.',
     charts: [
       {
         id: 'bot-waffle',
         title: 'Bot account profile characteristics',
         description:
           'A waffle chart comparing profile characteristics based on avatar type and the presence of a biography.',
-        source: 'Team chart export · Raw data verification pending',
+        source: 'Fox8-23 AI-powered social bot dataset · Yang & Menczer',
+        sourceUrl: 'https://zenodo.org/records/8035290',
         figure: botCompletenessWaffle,
       },
       {
@@ -86,15 +88,26 @@ const SECTIONS = [
         title: 'Replies versus original posts',
         description:
           'Compare the relative share of replies and original posts reported for bot and human accounts.',
-        source: 'Team chart export · Raw data verification pending',
+        source: 'Fox8-23 AI-powered social bot dataset · Yang & Menczer',
+        sourceUrl: 'https://zenodo.org/records/8035290',
         figure: engagementProfile,
+      },
+      {
+        id: 'language-distribution',
+        title: 'Dominant languages of sampled bot and human accounts',
+        description:
+          'Compare counts by dominant language in the Fox8-23 dataset. Fox8 bots are a specific botnet, whereas the human accounts come from four separate collections; differences may reflect how the samples were assembled.',
+        source: 'Fox8-23 AI-powered social bot dataset · Yang & Menczer',
+        sourceUrl: 'https://zenodo.org/records/8035290',
+        figure: languageDistribution,
       },
       {
         id: 'source-share',
         title: 'Human and bot shares by tweet source',
         description:
           'Explore the reported distribution of bot and human accounts across posting clients. Interpret extreme values cautiously until sample counts are verified.',
-        source: 'Team chart export · Raw data verification pending',
+        source: 'Fox8-23 AI-powered social bot dataset · Yang & Menczer',
+        sourceUrl: 'https://zenodo.org/records/8035290',
         figure: sourceShare,
       },
       {
@@ -102,7 +115,8 @@ const SECTIONS = [
         title: 'Account activity and bot-score correlations',
         description:
           'Explore correlations between account age, activity measurements, and bot scores. Correlation does not establish causation.',
-        source: 'Team chart export · Raw data verification pending',
+        source: 'Kaggle · Bots on Social Media · thedevastator',
+        sourceUrl: 'https://www.kaggle.com/datasets/thedevastator/bot-activity-and-credibility-scores-on-social-me/data',
         figure: correlationHeatmap,
       },
     ],
@@ -686,7 +700,17 @@ function ChartCard({ chart, index }) {
 
         <div className="viz-card-source">
           <strong>Source</strong>
-          <span>{chart.source}</span>
+          {chart.sourceUrl ? (
+            <a
+              href={chart.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {chart.source} ↗
+            </a>
+          ) : (
+            <span>{chart.source}</span>
+          )}
         </div>
       </div>
 
