@@ -362,3 +362,63 @@
   font-weight: 400;
   color: #64748b;
 }
+
+/* Age/trust heatmap: accessible filters and selected-group summary */
+.viz-age-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  margin-top: 0.5rem;
+}
+
+.viz-age-controls label,
+.viz-age-controls .viz-age-controls-label {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-age-controls select {
+  width: 100%;
+  max-width: 21rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.viz-age-controls select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.viz-age-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.83rem;
+  line-height: 1.5;
+}
+
+.viz-age-summary strong {
+  color: #1d4ed8;
+}
+
+.viz-age-controls .viz-age-footnote {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: #64748b;
+}
