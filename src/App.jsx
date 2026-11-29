@@ -4,9 +4,10 @@ import Home from './pages/Home.jsx';
 import Visualization01 from './pages/Visualization01.jsx';
 
 function App() {
-  const isVis01 = window.location.pathname
-    .toLowerCase()
-    .includes('visualization01');
+  // A query route loads correctly on GitHub Pages and retains section anchors.
+  const page = new URLSearchParams(window.location.search).get('page');
+  const isVis01 = page === 'visualization01' ||
+    window.location.pathname.toLowerCase().endsWith('/visualization01');
 
   return (
     <div className="app-layout">
