@@ -154,12 +154,29 @@ function PlotlyChart({ figure }) {
 }
 
 
+const CREDIBILITY_RESPONSE_GROUPS = {
+  'Much less credible': 'less',
+  'Somewhat less credible': 'less',
+  'No difference': 'neutral',
+  'Somewhat more credible': 'more',
+  'Much more credible': 'more',
+};
+
+const CREDIBILITY_SELECTION_DESCRIPTIONS = {
+  all: 'Showing all five credibility responses. Each bar totals 100%.',
+  more: 'Highlighting somewhat and much more credible responses.',
+  neutral: 'Highlighting responses reporting no difference.',
+  less: 'Highlighting somewhat and much less credible responses.',
+};
+
 function ChartCard({ chart, index }) {
   const [view, setView] = useState('percentage');
   const [selectedWaffle, setSelectedWaffle] = useState(null);
+  const [selectedCredibility, setSelectedCredibility] = useState('all');
 
   const isPlatformChart = chart.id === 'disclosure-platform';
   const isWaffle = chart.id === 'ai-disclosure-waffle';
+  const isCredibilityChart = chart.id === 'ai-label-credibility';
 
   const displayedFigure = useMemo(() => {
     if (isWaffle && selectedWaffle !== null) {
@@ -169,6 +186,24 @@ function ChartCard({ chart, index }) {
           ...trace,
           opacity: index === selectedWaffle ? 1 : 0.15,
         })),
+      };
+    }
+
+    if (isCredibilityChart && selectedCredibility !== 'all') {
+      return {
+        ...chart.figure,
+        // Keep all five series and 100% normalization unchanged.
+        // Only de-emphasize responses outside the selected group.
+        data: chart.figure.data.map((trace) => {
+          const highlighted =
+            CREDIBILITY_RESPONSE_GROUPS[trace.name] === selectedCredibility;
+
+          return {
+            ...trace,
+            opacity: highlighted ? 1 : 0.15,
+            text: highlighted ? trace.text : [],
+          };
+        }),
       };
     }
 
@@ -210,7 +245,7 @@ function ChartCard({ chart, index }) {
         },
       },
     };
-  }, [chart.figure, isPlatformChart, isWaffle, selectedWaffle, view]);
+  }, [chart.figure, isPlatformChart, isWaffle, isCredibilityChart, selectedWaffle, selectedCredibility, view]);
 
   return (
     <article className="viz-card" id={chart.id}>
@@ -278,6 +313,36 @@ function ChartCard({ chart, index }) {
               {selectedWaffle === null
                 ? 'Showing all disclosure categories.'
                 : `Highlighting ${['no details', 'one detail', 'two details'][selectedWaffle]}.`}
+            </p>
+          </div>
+        )}
+
+        {isCredibilityChart && (
+          <div className="viz-credibility-controls">
+            <p>Highlight credibility responses:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Highlight credibility responses"
+            >
+              {[
+                { value: 'all', label: 'Show all' },
+                { value: 'more', label: 'More credible' },
+                { value: 'neutral', label: 'No difference' },
+                { value: 'less', label: 'Less credible' },
+              ].map(({ value, label }) => (
+                <button
+                  type="button"
+                  key={value}
+                  aria-pressed={selectedCredibility === value}
+                  onClick={() => setSelectedCredibility(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+            <p className="viz-credibility-selection" aria-live="polite">
+              {CREDIBILITY_SELECTION_DESCRIPTIONS[selectedCredibility]}
             </p>
           </div>
         )}
