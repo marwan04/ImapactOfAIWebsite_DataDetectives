@@ -20,6 +20,11 @@ import {
   languageLabel,
 } from '../charts/languageDistributionInteractive';
 import sourceShare from '../data/chart_source_share.json';
+import {
+  createInteractiveSourceShareFigure,
+  getSourceShareSummary,
+  getTweetSources,
+} from '../charts/sourceShareInteractive';
 import correlationHeatmap from '../data/plot.json';
 
 import disclosurePlatform from '../data/chart_ai_disclosure_platform.json';
@@ -230,6 +235,8 @@ function ChartCard({ chart, index }) {
   const [selectedLanguage, setSelectedLanguage] = useState('all');
   const [selectedBotProfile, setSelectedBotProfile] = useState(null);
   const [selectedEngagement, setSelectedEngagement] = useState('all');
+  const [selectedTweetSource, setSelectedTweetSource] = useState('all');
+  const [highlightedAccountType, setHighlightedAccountType] = useState('all');
 
   const isPlatformChart = chart.id === 'disclosure-platform';
   const isWaffle = chart.id === 'ai-disclosure-waffle';
@@ -239,6 +246,7 @@ function ChartCard({ chart, index }) {
   const isLanguageChart = chart.id === 'language-distribution';
   const isBotProfileChart = chart.id === 'bot-waffle';
   const isEngagementChart = chart.id === 'engagement-profile';
+  const isSourceShareChart = chart.id === 'source-share';
 
   const ageSummary = useMemo(() => {
     if (!isAgeChart || selectedAgeGroup === 'all') return null;
@@ -306,7 +314,25 @@ function ChartCard({ chart, index }) {
     [chart.figure, isEngagementChart, selectedEngagement]
   );
 
+  const tweetSources = useMemo(
+    () => isSourceShareChart ? getTweetSources(chart.figure) : [],
+    [chart.figure, isSourceShareChart]
+  );
+
+  const sourceShareSummary = useMemo(
+    () => isSourceShareChart
+      ? getSourceShareSummary(chart.figure, selectedTweetSource)
+      : null,
+    [chart.figure, isSourceShareChart, selectedTweetSource]
+  );
+
   const displayedFigure = useMemo(() => {
+    if (isSourceShareChart) {
+      return createInteractiveSourceShareFigure(chart.figure, {
+        selectedSource: selectedTweetSource,
+        highlightedAccountType,
+      });
+    }
     if (isEngagementChart) {
       return createInteractiveEngagementFigure(chart.figure, selectedEngagement);
     }
@@ -517,6 +543,9 @@ function ChartCard({ chart, index }) {
     isLanguageChart,
     isBotProfileChart,
     isEngagementChart,
+    isSourceShareChart,
+    selectedTweetSource,
+    highlightedAccountType,
     selectedEngagement,
     selectedBotProfile,
     languageView,
@@ -932,6 +961,74 @@ function ChartCard({ chart, index }) {
               Values are averages of per-account percentages in the
               exported team chart, not counts of posts.
               Each account-type bar remains stacked to 100%.
+            </p>
+          </div>
+        )}
+
+        {isSourceShareChart && (
+          <div className="viz-source-share-controls">
+            <p>Highlight account type:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Highlight account type by tweet source"
+            >
+              {[
+                { value: 'all', label: 'Show all' },
+                { value: 'bot', label: 'Highlight bots' },
+                { value: 'human', label: 'Highlight humans' },
+              ].map(({ value, label }) => (
+                <button
+                  type="button"
+                  key={value}
+                  aria-pressed={highlightedAccountType === value}
+                  onClick={() => setHighlightedAccountType(value)}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+
+            <label htmlFor={`source-focus-${chart.id}`}>
+              Select a tweet source
+            </label>
+            <select
+              id={`source-focus-${chart.id}`}
+              value={selectedTweetSource}
+              onChange={(event) => setSelectedTweetSource(event.target.value)}
+            >
+              <option value="all">All tweet sources</option>
+              {tweetSources.map((source) => (
+                <option value={source} key={source}>
+                  {source}
+                </option>
+              ))}
+            </select>
+
+            <div className="viz-source-share-summary" aria-live="polite">
+              {sourceShareSummary ? (
+                <>
+                  <strong className="viz-source-share-stat">
+                    {sourceShareSummary.source}
+                  </strong>
+                  <span>
+                    Bot share: {sourceShareSummary.bot.toFixed(1)}%
+                  </span>
+                  <span>
+                    Human share: {sourceShareSummary.human.toFixed(1)}%
+                  </span>
+                </>
+              ) : (
+                <span>
+                  Each bar shows the exported human/bot percentage split
+                  for a tweet source. Select a source to inspect its values.
+                </span>
+              )}
+            </div>
+            <p className="viz-source-share-note">
+              Shares are within each tweet-source category.
+              Underlying counts are not included in the chart export;
+              a 100% bar does not indicate how common that source is.
             </p>
           </div>
         )}
