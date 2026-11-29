@@ -507,3 +507,77 @@
   color: #64748b;
   line-height: 1.65;
 }
+
+/* Fox8-23 bot profile waffle: category selection and readable legend */
+.viz-bot-profile-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.5rem;
+}
+
+.viz-bot-profile-controls > p {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-bot-profile-controls .viz-chart-controls {
+  align-self: stretch;
+}
+
+.viz-bot-profile-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-top: 0.55rem;
+}
+
+.viz-bot-profile-legend-item {
+  display: grid;
+  grid-template-columns: 0.8rem minmax(0, 1fr) auto;
+  gap: 0.55rem;
+  align-items: center;
+  color: #334155;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  transition: opacity 0.2s;
+}
+
+.viz-bot-profile-legend-item.is-muted {
+  opacity: 0.42;
+}
+
+.viz-bot-profile-swatch {
+  display: inline-block;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 3px;
+}
+
+.viz-bot-profile-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
+.viz-bot-profile-summary .viz-bot-profile-stat {
+  color: #1d4ed8;
+  font-size: 1.8rem;
+  line-height: 1.2;
+}
+
+.viz-bot-profile-controls .viz-bot-profile-note {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.55;
+}
