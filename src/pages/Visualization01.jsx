@@ -8,12 +8,20 @@ import disclosurePlatform from '../data/chart_ai_disclosure_platform.json';
 import sourceShare from '../data/chart_source_share.json';
 import topLocations from '../data/plot (1).json';
 import correlationHeatmap from '../data/plot.json';
+import aiDisclosureWaffle from '../charts/aiDisclosureWaffle';
+import aiLabelCredibility from '../charts/aiLabelCredibility';
+import aiTrustByAge from '../charts/aiTrustByAge';
+import aiLabelSkepticism from '../charts/aiLabelSkepticism';
 
 const CHARTS = [
   { id: 'bot-waffle', figure: botCompletenessWaffle },
   { id: 'bot-donut', figure: botCompletenessDonut },
   { id: 'engagement-profile', figure: engagementProfile },
   { id: 'disclosure-platform', figure: disclosurePlatform },
+  { id: 'ai-disclosure-waffle', figure: aiDisclosureWaffle },
+  { id: 'ai-label-credibility', figure: aiLabelCredibility },
+  { id: 'ai-trust-by-age', figure: aiTrustByAge },
+  { id: 'ai-label-skepticism', figure: aiLabelSkepticism },
   { id: 'source-share', figure: sourceShare },
   { id: 'top-locations', figure: topLocations },
   { id: 'correlation-heatmap', figure: correlationHeatmap },
