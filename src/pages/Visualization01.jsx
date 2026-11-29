@@ -26,6 +26,12 @@ import {
   getTweetSources,
 } from '../charts/sourceShareInteractive';
 import correlationHeatmap from '../data/plot.json';
+import {
+  correlationLabel,
+  correlationSummary,
+  correlationVariables,
+  createInteractiveCorrelationFigure,
+} from '../charts/correlationHeatmapInteractive';
 
 import disclosurePlatform from '../data/chart_ai_disclosure_platform.json';
 import aiDisclosureWaffle from '../charts/aiDisclosureWaffle';
@@ -237,6 +243,8 @@ function ChartCard({ chart, index }) {
   const [selectedEngagement, setSelectedEngagement] = useState('all');
   const [selectedTweetSource, setSelectedTweetSource] = useState('all');
   const [highlightedAccountType, setHighlightedAccountType] = useState('all');
+  const [selectedCorrelationVariable, setSelectedCorrelationVariable] = useState('all');
+  const [hideSelfCorrelations, setHideSelfCorrelations] = useState(false);
 
   const isPlatformChart = chart.id === 'disclosure-platform';
   const isWaffle = chart.id === 'ai-disclosure-waffle';
@@ -247,6 +255,7 @@ function ChartCard({ chart, index }) {
   const isBotProfileChart = chart.id === 'bot-waffle';
   const isEngagementChart = chart.id === 'engagement-profile';
   const isSourceShareChart = chart.id === 'source-share';
+  const isCorrelationChart = chart.id === 'correlation-heatmap';
 
   const ageSummary = useMemo(() => {
     if (!isAgeChart || selectedAgeGroup === 'all') return null;
@@ -326,7 +335,25 @@ function ChartCard({ chart, index }) {
     [chart.figure, isSourceShareChart, selectedTweetSource]
   );
 
+  const correlationOptions = useMemo(
+    () => isCorrelationChart ? correlationVariables(chart.figure) : [],
+    [chart.figure, isCorrelationChart]
+  );
+
+  const selectedCorrelationSummary = useMemo(
+    () => isCorrelationChart
+      ? correlationSummary(chart.figure, selectedCorrelationVariable)
+      : null,
+    [chart.figure, isCorrelationChart, selectedCorrelationVariable]
+  );
+
   const displayedFigure = useMemo(() => {
+    if (isCorrelationChart) {
+      return createInteractiveCorrelationFigure(chart.figure, {
+        selectedVariable: selectedCorrelationVariable,
+        excludeSelf: hideSelfCorrelations,
+      });
+    }
     if (isSourceShareChart) {
       return createInteractiveSourceShareFigure(chart.figure, {
         selectedSource: selectedTweetSource,
@@ -544,6 +571,9 @@ function ChartCard({ chart, index }) {
     isBotProfileChart,
     isEngagementChart,
     isSourceShareChart,
+    isCorrelationChart,
+    selectedCorrelationVariable,
+    hideSelfCorrelations,
     selectedTweetSource,
     highlightedAccountType,
     selectedEngagement,
@@ -1029,6 +1059,72 @@ function ChartCard({ chart, index }) {
               Shares are within each tweet-source category.
               Underlying counts are not included in the chart export;
               a 100% bar does not indicate how common that source is.
+            </p>
+          </div>
+        )}
+
+        {isCorrelationChart && (
+          <div className="viz-correlation-controls">
+            <label htmlFor={`correlation-focus-${chart.id}`}>
+              Focus on a variable
+            </label>
+            <select
+              id={`correlation-focus-${chart.id}`}
+              value={selectedCorrelationVariable}
+              onChange={(event) => setSelectedCorrelationVariable(event.target.value)}
+            >
+              <option value="all">All variables</option>
+              {correlationOptions.map((variable) => (
+                <option key={variable} value={variable}>
+                  {correlationLabel(variable)}
+                </option>
+              ))}
+            </select>
+
+            <p>Self-correlations:</p>
+            <div
+              className="viz-chart-controls"
+              role="group"
+              aria-label="Show or hide self-correlations"
+            >
+              <button
+                type="button"
+                aria-pressed={!hideSelfCorrelations}
+                onClick={() => setHideSelfCorrelations(false)}
+              >
+                Show diagonal
+              </button>
+              <button
+                type="button"
+                aria-pressed={hideSelfCorrelations}
+                onClick={() => setHideSelfCorrelations(true)}
+              >
+                Hide diagonal
+              </button>
+            </div>
+
+            {selectedCorrelationSummary && (
+              <div className="viz-correlation-summary" aria-live="polite">
+                <span className="viz-correlation-stat">
+                  r = {selectedCorrelationSummary.value.toFixed(3)}
+                </span>
+                <strong>
+                  {selectedCorrelationSummary.first} &amp; {selectedCorrelationSummary.second}
+                </strong>
+                <span>{selectedCorrelationSummary.context}</span>
+                <span>
+                  {selectedCorrelationSummary.direction === 'zero'
+                    ? 'No linear correlation in the exported matrix.'
+                    : `${selectedCorrelationSummary.direction[0].toUpperCase()}${selectedCorrelationSummary.direction.slice(1)} linear correlation.`}
+                </span>
+              </div>
+            )}
+            <p className="viz-correlation-note">
+              Colors use the fixed −1 to +1 correlation scale.
+              The diagonal represents self-correlations (r = 1).
+              Focusing or hiding the diagonal changes only the display,
+              not the team’s original coefficients.
+              Correlation does not establish causation.
             </p>
           </div>
         )}
