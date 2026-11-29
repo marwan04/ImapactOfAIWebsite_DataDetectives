@@ -632,3 +632,65 @@
   color: #64748b;
   line-height: 1.55;
 }
+
+/* Fox8-23 tweet-source shares: account highlighting and source selection */
+.viz-source-share-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+.viz-source-share-controls > p,
+.viz-source-share-controls > label {
+  margin: 0;
+  color: #51627d;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.viz-source-share-controls select {
+  width: 100%;
+  max-width: 21rem;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: #fff;
+  color: #17233b;
+  font: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.viz-source-share-controls select:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.viz-source-share-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  width: 100%;
+  margin-top: 0.65rem;
+  padding: 0.85rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.83rem;
+  line-height: 1.55;
+}
+
+.viz-source-share-summary .viz-source-share-stat {
+  color: #1d4ed8;
+  font-size: 1.15rem;
+}
+
+.viz-source-share-controls .viz-source-share-note {
+  font-size: 0.78rem;
+  font-weight: 400;
+  color: #64748b;
+  line-height: 1.55;
+}
