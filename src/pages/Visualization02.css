@@ -1,0 +1,182 @@
+/* Visualization 02 builds on the established DataDetectives page system. */
+@import './Visualization01.css';
+
+.evolution-page {
+  max-width: 1280px;
+}
+
+.evolution-hero {
+  background:
+    radial-gradient(circle at 93% 8%, rgba(151, 197, 255, 0.45), transparent 40%),
+    radial-gradient(circle at 5% 95%, rgba(175, 227, 224, 0.3), transparent 40%),
+    #f6f8fc;
+}
+
+.evolution-introduction {
+  margin: 4rem 0 2.5rem;
+  padding: 2rem clamp(1.1rem, 3.5vw, 2.7rem);
+  border-left: 4px solid #2563eb;
+  border-radius: 0 16px 16px 0;
+  background: #f7faff;
+}
+
+.evolution-introduction h2 {
+  margin: 0.5rem 0 1.15rem;
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
+}
+
+.evolution-introduction p {
+  max-width: 78ch;
+  color: #475569;
+  line-height: 1.8;
+}
+
+.evolution-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.85rem;
+  max-width: 850px;
+  margin-top: 1.5rem;
+}
+
+.evolution-kpis > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.05rem;
+  border: 1px solid #dce7f9;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.evolution-kpis strong {
+  color: #002677;
+  font-size: 1.75rem;
+}
+
+.evolution-kpis span {
+  color: #64748b;
+  font-size: 0.84rem;
+}
+
+.evolution-chart-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.evolution-card {
+  border: 1px solid #e0e6ef;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 5px 20px rgba(23,45,83,0.04);
+  scroll-margin-top: 1.8rem;
+}
+
+.evolution-chart-heading {
+  padding: 1.6rem clamp(1.2rem, 3vw, 2.2rem);
+  background: #f8faff;
+  border-bottom: 1px solid #e4eaf4;
+}
+
+.evolution-chart-heading h3 {
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  line-height: 1.4;
+  margin: 0.55rem 0 0.4rem;
+}
+
+.evolution-chart-heading p {
+  max-width: 75ch;
+  margin: 0;
+  color: #596a84;
+  line-height: 1.65;
+}
+
+.evolution-chart-area {
+  min-width: 0;
+  padding: 1rem clamp(0.2rem, 2vw, 2rem);
+}
+
+.evolution-plot {
+  width: 100%;
+  min-width: 0;
+  max-width: 1060px;
+  margin: auto;
+}
+
+.evolution-card-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.8rem;
+  padding: 1.4rem clamp(1.2rem, 3vw, 2.2rem);
+  border-top: 1px solid #e4eaf4;
+  background: #f8faff;
+}
+
+.evolution-card-controls > a {
+  color: #3159a1;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.evolution-filters {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+}
+
+.evolution-filters > strong {
+  color: #51627d;
+  font-size: 0.85rem;
+}
+
+.evolution-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-width: 850px;
+  padding: 0.85rem 1rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #334155;
+  font-size: 0.87rem;
+  line-height: 1.6;
+}
+
+.evolution-annotation {
+  max-width: 900px;
+  color: #64748b;
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+
+.evolution-score-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.evolution-score-legend > span {
+  padding: 0.42rem 0.65rem;
+  border: 1px solid #dce7f9;
+  border-radius: 7px;
+  background: #fff;
+  font-size: 0.81rem;
+  color: #475569;
+}
+
+@media (max-width: 650px) {
+  .evolution-introduction { margin-top: 2.2rem; padding: 1.35rem; }
+  .evolution-kpis { grid-template-columns: 1fr; }
+  .evolution-kpis > div { padding: 0.75rem 1rem; }
+  .evolution-hero .viz-navigation a { justify-content: flex-start; }
+  .evolution-chart-area { padding: 0.6rem 0 1rem; }
+  .evolution-chart-heading { padding: 1.25rem 1.15rem; }
+  .evolution-card-controls { padding: 1.2rem; }
+  .evolution-score-legend { gap: 0.35rem; }
+}

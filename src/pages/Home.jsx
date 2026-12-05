@@ -3,6 +3,7 @@ import './Home.css';
 function Home() {
   // Query-based navigation works on static GitHub Pages without a server-side route.
   const visualizationUrl = `${import.meta.env.BASE_URL}?page=visualization01`;
+  const visualization02Url = `${import.meta.env.BASE_URL}?page=visualization02`;
 
   return (
     <main id="main-content" className="home-page">
@@ -75,10 +76,17 @@ function Home() {
 
           <article className="visualization-card">
             <span className="visualization-number">02</span>
-            <h3>Visualization 02</h3>
-            <p>Topic and dataset to be announced.</p>
+            <h3>The Evolution of AI Transparency</h3>
+            <p>
+              Explore AI-labeling trends, individual disclosure patterns,
+              and changing image/video formats in a 307-post sample.
+            </p>
+            <a className="visualization-link" href={visualization02Url}>
+              Explore Visualization 02
+              <span aria-hidden="true">→</span>
+            </a>
             <span className="visualization-status">
-              Coming soon
+              Available
             </span>
           </article>
         </div>

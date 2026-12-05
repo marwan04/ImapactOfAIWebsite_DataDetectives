@@ -1,0 +1,152 @@
+{
+  "source": "https://zenodo.org/records/16871886",
+  "description": "AI-generated historical-content Instagram/TikTok posts; source spreadsheet hypervisual_historical_knowledge_dataset.xlsx, sheet Tabelle1, rows 2–308",
+  "method": "All grouped counts computed from individual spreadsheet rows. Dates converted from Excel serial days; boolean yes/no for AI Label, AI Tool Specified, Prompt Provided. scores are frequencies of 0,1,2,3 yes indicators. Distinct posts are counted once in each annual platform group.",
+  "totalPosts": 307,
+  "coverage": {
+    "firstDate": "2020-10-31",
+    "lastDate": "2025-08-08"
+  },
+  "rows": [
+    {
+      "year": 2020,
+      "platform": "Instagram",
+      "posts": 2,
+      "labeled": 0,
+      "image": 1,
+      "video": 1,
+      "scores": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "year": 2021,
+      "platform": "Instagram",
+      "posts": 9,
+      "labeled": 1,
+      "image": 8,
+      "video": 1,
+      "scores": [
+        8,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "year": 2022,
+      "platform": "Instagram",
+      "posts": 9,
+      "labeled": 0,
+      "image": 4,
+      "video": 5,
+      "scores": [
+        6,
+        3,
+        0,
+        0
+      ]
+    },
+    {
+      "year": 2022,
+      "platform": "TikTok",
+      "posts": 6,
+      "labeled": 0,
+      "image": 1,
+      "video": 5,
+      "scores": [
+        3,
+        2,
+        1,
+        0
+      ]
+    },
+    {
+      "year": 2023,
+      "platform": "Instagram",
+      "posts": 52,
+      "labeled": 1,
+      "image": 45,
+      "video": 7,
+      "scores": [
+        16,
+        34,
+        2,
+        0
+      ]
+    },
+    {
+      "year": 2023,
+      "platform": "TikTok",
+      "posts": 25,
+      "labeled": 4,
+      "image": 12,
+      "video": 13,
+      "scores": [
+        12,
+        13,
+        0,
+        0
+      ]
+    },
+    {
+      "year": 2024,
+      "platform": "Instagram",
+      "posts": 28,
+      "labeled": 4,
+      "image": 19,
+      "video": 9,
+      "scores": [
+        14,
+        12,
+        2,
+        0
+      ]
+    },
+    {
+      "year": 2024,
+      "platform": "TikTok",
+      "posts": 18,
+      "labeled": 10,
+      "image": 3,
+      "video": 15,
+      "scores": [
+        5,
+        13,
+        0,
+        0
+      ]
+    },
+    {
+      "year": 2025,
+      "platform": "Instagram",
+      "posts": 34,
+      "labeled": 12,
+      "image": 4,
+      "video": 30,
+      "scores": [
+        17,
+        16,
+        1,
+        0
+      ]
+    },
+    {
+      "year": 2025,
+      "platform": "TikTok",
+      "posts": 124,
+      "labeled": 99,
+      "image": 3,
+      "video": 121,
+      "scores": [
+        16,
+        94,
+        14,
+        0
+      ]
+    }
+  ]
+}
