@@ -26,7 +26,7 @@ function Header() {
             <li>
               <a
                 href={visualizationUrl}
-                aria-current={isVisualization ? 'page' : undefined}
+                aria-current={currentPage === 'visualization01' ? 'page' : undefined}
               >
                 Visualizations
               </a>
