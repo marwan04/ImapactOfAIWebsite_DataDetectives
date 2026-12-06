@@ -1,0 +1,54 @@
+{
+  "metric_units": "Percentage of Total Internet Traffic (%)",
+  "traffic_data": [
+    {
+      "report_year": 2020,
+      "data_year": 2019,
+      "bad_bot": 24.1,
+      "good_bot": 13.1,
+      "human": 62.8
+    },
+    {
+      "report_year": 2021,
+      "data_year": 2020,
+      "bad_bot": 25.6,
+      "good_bot": 15.2,
+      "human": 59.2
+    },
+    {
+      "report_year": 2022,
+      "data_year": 2021,
+      "bad_bot": 27.7,
+      "good_bot": 14.6,
+      "human": 57.7
+    },
+    {
+      "report_year": 2023,
+      "data_year": 2022,
+      "bad_bot": 30.2,
+      "good_bot": 17.3,
+      "human": 52.5
+    },
+    {
+      "report_year": 2024,
+      "data_year": 2023,
+      "bad_bot": 32.0,
+      "good_bot": 17.6,
+      "human": 50.4
+    },
+    {
+      "report_year": 2025,
+      "data_year": 2024,
+      "bad_bot": 34.2,
+      "good_bot": 18.3,
+      "human": 47.5
+    },
+    {
+      "report_year": 2026,
+      "data_year": 2025,
+      "bad_bot": 36.5,
+      "good_bot": 19.0,
+      "human": 44.5
+    }
+  ]
+}

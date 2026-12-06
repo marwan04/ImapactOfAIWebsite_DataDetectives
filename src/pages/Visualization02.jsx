@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Plotly from 'plotly.js-dist-min';
 import annualData from '../data/historical_transparency_annual.json';
+import hourlyBoxplotJson from '../data/chart_hourly_boxplot.json';
+import hourlyActivityJson from '../data/chart_hourly_posting_activity.json';
+import impervaJson from '../data/imperva_data_export.json';
 import './Visualization02.css';
 
 const COLORS = {
@@ -79,10 +82,7 @@ function annualLineFigure(rows) {
       customdata: matching.map((row) => [row.labeled, row.posts]),
       line: { color: COLORS[platform], width: 3, shape: 'linear' },
       marker: { color: COLORS[platform], size: 10, line: { width: 2, color: '#fff' } },
-      hovertemplate:
-        '<b>%{fullData.name} · %{x}</b><br>' +
-        '%{y:.1f}% of sampled posts labeled<br>' +
-        '%{customdata[0]} of %{customdata[1]} posts<extra></extra>',
+      hovertemplate: '<b>%{fullData.name} · %{x}</b><br>%{y:.1f}% of sampled posts labeled<br>%{customdata[0]} of %{customdata[1]} posts<extra></extra>',
     };
   }).filter((trace) => trace.x.length);
 
@@ -110,8 +110,6 @@ function annualLineFigure(rows) {
   };
 }
 
-// Deterministic, symmetrical offsets avoid overlapping points.
-// Offsets are purely visual: their numeric positions do NOT denote dates or scores.
 function jitter(index, salt) {
   const value = Math.sin((index + 1) * 127.1 + salt * 311.7) * 43758.5453;
   return (value - Math.floor(value) - 0.5);
@@ -148,11 +146,7 @@ function disclosureJitterFigure(rows) {
         color: COLORS[platform],
         line: { color: 'rgba(255,255,255,0.55)', width: 0.4 },
       },
-      hovertemplate:
-        '<b>%{customdata[2]}</b><br>' +
-        'Year: %{customdata[0]}<br>' +
-        'Disclosure indicators recorded: %{customdata[1]} of 3' +
-        '<extra></extra>',
+      hovertemplate: '<b>%{customdata[2]}</b><br>Year: %{customdata[0]}<br>Disclosure indicators recorded: %{customdata[1]} of 3<extra></extra>',
     };
   }).filter((trace) => trace.x.length);
 
@@ -209,10 +203,7 @@ function formatFigure(rows) {
       textposition: 'inside',
       insidetextanchor: 'middle',
       textfont: { color: '#fff', size: 12 },
-      hovertemplate:
-        `<b>${kind} · %{x}</b><br>` +
-        '%{y} of %{customdata[0]} posts<br>' +
-        '%{customdata[1]:.1f}% of sampled posts<extra></extra>',
+      hovertemplate: `<b>${kind} · %{x}</b><br>%{y} of %{customdata[0]} posts<br>%{customdata[1]:.1f}% of sampled posts<extra></extra>`,
     })),
     layout: {
       ...chartLayout({ height: 460 }),
@@ -239,6 +230,66 @@ function formatFigure(rows) {
   };
 }
 
+function prebuiltPlotlyFigure(jsonObj) {
+  const rawLayout = jsonObj?.layout || {};
+  return {
+    data: jsonObj?.data || [],
+    layout: {
+      ...chartLayout({ height: 460 }),
+      boxmode: rawLayout.boxmode,
+      xaxis: {
+        ...rawLayout.xaxis,
+        title: { text: rawLayout.xaxis?.title?.text || '' },
+        fixedrange: true,
+      },
+      yaxis: {
+        ...rawLayout.yaxis,
+        title: { text: rawLayout.yaxis?.title?.text || '' },
+        gridcolor: '#e3e9f3',
+        zeroline: false,
+        fixedrange: true,
+      },
+    },
+  };
+}
+
+function impervaTrafficFigure(rows, metricUnits) {
+  const series = [
+    { key: 'bad_bot', label: 'Bad bot', color: '#dc2626' },
+    { key: 'good_bot', label: 'Good bot', color: '#e87942' },
+    { key: 'human', label: 'Human', color: '#2563eb' },
+  ];
+
+  return {
+    data: series.map(({ key, label, color }) => ({
+      type: 'scatter',
+      mode: 'lines+markers',
+      name: label,
+      x: rows.map((row) => String(row.data_year)),
+      y: rows.map((row) => row[key]),
+      customdata: rows.map((row) => [row.report_year]),
+      line: { color, width: 3 },
+      marker: { color, size: 9, line: { width: 2, color: '#fff' } },
+      hovertemplate: `<b>${label} · Data Year %{x}</b><br>%{y:.1f}% of internet traffic<br>Report year: %{customdata[0]}<extra></extra>`,
+    })),
+    layout: {
+      ...chartLayout({ height: 460 }),
+      xaxis: {
+        title: { text: 'Data year' },
+        type: 'category',
+        fixedrange: true,
+      },
+      yaxis: {
+        title: { text: metricUnits || 'Percentage of Total Internet Traffic (%)' },
+        range: [0, 75],
+        ticksuffix: '%',
+        gridcolor: '#e3e9f3',
+        zeroline: false,
+        fixedrange: true,
+      },
+    },
+  };
+}
 function FilterButtons({ label, value, options, onChange }) {
   return (
     <div className="evolution-filters">
@@ -265,7 +316,17 @@ const platformOptions = [
   { value: 'TikTok', label: 'TikTok' },
 ];
 
-function ChartSection({ id, index, title, description, children, controls, note }) {
+function ChartSection({
+  id,
+  index,
+  title,
+  description,
+  children,
+  controls,
+  note,
+  sourceUrl = SOURCE_URL,
+  sourceLabel = 'Source: Hypervisual Historical Knowledge dataset ↗',
+}) {
   return (
     <article className="evolution-card" id={id}>
       <header className="evolution-chart-heading">
@@ -276,10 +337,12 @@ function ChartSection({ id, index, title, description, children, controls, note 
       {children}
       <div className="evolution-card-controls">
         {controls}
-        <p className="evolution-annotation">{note}</p>
-        <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">
-          Source: Hypervisual Historical Knowledge dataset ↗
-        </a>
+        {note ? <p className="evolution-annotation">{note}</p> : null}
+        {sourceUrl ? (
+          <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
+            {sourceLabel}
+          </a>
+        ) : null}
       </div>
     </article>
   );
@@ -291,37 +354,29 @@ function Visualization02() {
   const [formatPlatform, setFormatPlatform] = useState('all');
 
   const years = useMemo(
-    () => annualData.rows.filter((row) => YEAR_OPTIONS.includes(row.year)),
+    () => (annualData?.rows || []).filter((row) => YEAR_OPTIONS.includes(row.year)),
     []
   );
-
   const lines = useMemo(
-    () => annualLineFigure(years.filter((row) =>
-      platformFilter === 'all' || row.platform === platformFilter
-    )),
+    () => annualLineFigure(years.filter((row) => platformFilter === 'all' || row.platform === platformFilter)),
     [years, platformFilter]
   );
-
   const disclosureRows = useMemo(
-    () => years.filter((row) =>
-      disclosurePlatform === 'all' || row.platform === disclosurePlatform
-    ),
+    () => years.filter((row) => disclosurePlatform === 'all' || row.platform === disclosurePlatform),
     [years, disclosurePlatform]
   );
-
-  const jitterFigure = useMemo(
-    () => disclosureJitterFigure(disclosureRows),
-    [disclosureRows]
-  );
-
+  const jitterFigure = useMemo(() => disclosureJitterFigure(disclosureRows), [disclosureRows]);
   const compositionRows = useMemo(
-    () => years.filter((row) =>
-      formatPlatform === 'all' || row.platform === formatPlatform
-    ),
+    () => years.filter((row) => formatPlatform === 'all' || row.platform === formatPlatform),
     [years, formatPlatform]
   );
-
   const composition = useMemo(() => formatFigure(compositionRows), [compositionRows]);
+  const hourlyBoxplot = useMemo(() => prebuiltPlotlyFigure(hourlyBoxplotJson), []);
+  const hourlyActivity = useMemo(() => prebuiltPlotlyFigure(hourlyActivityJson), []);
+  const impervaTraffic = useMemo(
+    () => impervaTrafficFigure(impervaJson?.traffic_data || [], impervaJson?.metric_units),
+    []
+  );
 
   const plottedPosts = countIn(years, (row) => row.posts);
   const disclosurePosts = countIn(disclosureRows, (row) => row.posts);
@@ -335,13 +390,13 @@ function Visualization02() {
         <span className="viz-eyebrow">DATADETECTIVES / VISUALIZATION 02</span>
         <h1>The Evolution of AI Transparency</h1>
         <p className="viz-intro">
-          From labels to content formats: explore how transparency varies
-          across a collected sample of AI-generated historical posts.
+          From labels to content formats: explore how transparency varies across a collected sample of AI-generated historical posts.
         </p>
         <nav className="viz-navigation" aria-label="New chart sections">
           <a href="#disclosure-timeline">01 · Disclosure over time</a>
           <a href="#disclosure-distribution">02 · Disclosure distribution</a>
           <a href="#formats-over-time">03 · Content formats</a>
+          <a href="#bots-on-social-media">04 · Bots on social media</a>
         </nav>
       </header>
 
@@ -349,18 +404,10 @@ function Visualization02() {
         <span className="viz-section-label">03 / BEYOND THE COMPARISON</span>
         <h2 id="evolution-introduction-title">What does change look like in the sample?</h2>
         <p>
-          Our first visualization compared disclosure practices and public trust.
-          Now we follow the same historical-content dataset over publication years,
-          examine the variation between individual posts, and track image versus
-          video composition. The source contains {annualData.totalPosts} Instagram
-          and TikTok posts published from 2020 to August 2025.
+          Our first visualization compared disclosure practices and public trust. Now we follow the same historical-content dataset over publication years, examine the variation between individual posts, and track image versus video composition. The source contains {annualData.totalPosts} Instagram and TikTok posts published from 2020 to August 2025.
         </p>
         <p>
-          We focus on 2023–2025 because 2020–2022 have only 2, 9, and 15
-          recorded posts, respectively. The 2025 sample ends in August.
-          This is a deliberately collected set of historical-themed posts,
-          <strong> not a representative sample of social media</strong>.
-          Observed changes cannot establish platform-wide trends or causation.
+          We focus on 2023–2025 because 2020–2022 have only 2, 9, and 15 recorded posts, respectively. The 2025 sample ends in August. This is a deliberately collected set of historical-themed posts, <strong>not a representative sample of social media</strong>. Observed changes cannot establish platform-wide trends or causation.
         </p>
         <div className="evolution-kpis" aria-label="Dataset overview">
           <div><strong>307</strong><span>Total posts in source</span></div>
@@ -379,8 +426,7 @@ function Visualization02() {
             <>
               <FilterButtons label="Compare platforms" value={platformFilter} options={platformOptions} onChange={setPlatformFilter} />
               <span className="evolution-summary">
-                Rate = AI-labeled posts ÷ all sampled posts in the same year and platform × 100.
-                Hover over each point to see the numerator and denominator.
+                Rate = AI-labeled posts ÷ all sampled posts in the same year and platform × 100. Hover over each point to see the numerator and denominator.
               </span>
             </>
           }
@@ -428,8 +474,7 @@ function Visualization02() {
             <>
               <FilterButtons label="Filter content from" value={formatPlatform} options={platformOptions} onChange={setFormatPlatform} />
               <span className="evolution-summary">
-                {formatPosts} posts displayed. Each year's bar adds up to 100%.
-                Hover to see the exact counts behind each share.
+                {formatPosts} posts displayed. Each year's bar adds up to 100%. Hover to see the exact counts behind each share.
               </span>
             </>
           }
@@ -439,6 +484,55 @@ function Visualization02() {
             <Plot figure={composition} ariaLabel="100 percent stacked bars of image and video posts by year in the selected sample." />
           </div>
         </ChartSection>
+      </section>
+
+      <section className="bots-section" id="bots-on-social-media" aria-label="Bots on social media">
+        <header className="bots-section-header">
+          <span className="viz-section-label">04 / SOCIAL MEDIA BOTS</span>
+          <h2>Bots on Social Media</h2>
+          <p>Three charts exploring posting hours and automated bot traffic.</p>
+        </header>
+
+        <div className="evolution-chart-list">
+          <ChartSection
+            id="bot-hourly-boxplot"
+            index={4}
+            title={hourlyBoxplotJson?.layout?.title?.text || 'Distribution of Individual User Average Posting Hours: Humans vs. Bots'}
+            description="Spread of average posting hours (UTC) across human and bot accounts."
+            sourceUrl="https://zenodo.org/records/8035290"
+            sourceLabel="Fox8-23 AI-powered social bot dataset · Yang & Menczer ↗"
+          >
+            <div className="evolution-chart-area">
+              <Plot figure={hourlyBoxplot} ariaLabel="Box plot of average posting hours for humans vs bots." />
+            </div>
+          </ChartSection>
+
+          <ChartSection
+            id="bot-hourly-activity"
+            index={5}
+            title={hourlyActivityJson?.layout?.title?.text || 'Average Hourly Posting Activity: Humans vs. Bots'}
+            description="Share of group tweets by UTC hour of day for bots vs. humans."
+            sourceUrl="https://zenodo.org/records/8035290"
+            sourceLabel="Fox8-23 AI-powered social bot dataset · Yang & Menczer ↗"
+          >
+            <div className="evolution-chart-area">
+              <Plot figure={hourlyActivity} ariaLabel="Line chart of hourly posting activity for humans vs bots." />
+            </div>
+          </ChartSection>
+
+          <ChartSection
+            id="bot-imperva-traffic"
+            index={6}
+            title="Internet Traffic Share: Bad Bots, Good Bots, and Humans"
+            description="Percentage of total internet traffic by account type across data years."
+            sourceUrl="https://www.imperva.com/blog/bad-bot-report-2020-bad-bots-strike-back/ "
+            sourceLabel="Source: Imperva Traffic Export 2020↗"
+          >
+            <div className="evolution-chart-area">
+              <Plot figure={impervaTraffic} ariaLabel="Line chart of bad bot, good bot, and human traffic over time." />
+            </div>
+          </ChartSection>
+        </div>
       </section>
 
       <footer className="viz-page-footer">
