@@ -4,6 +4,7 @@ function Home() {
   // Query-based navigation works on static GitHub Pages without a server-side route.
   const visualizationUrl = `${import.meta.env.BASE_URL}?page=visualization01`;
   const visualization02Url = `${import.meta.env.BASE_URL}?page=visualization02`;
+  const botActivityUrl = `${import.meta.env.BASE_URL}?page=visualization02#bots-on-social-media`;
 
   return (
     <main id="main-content" className="home-page">
@@ -21,10 +22,14 @@ function Home() {
 
         <p className="hero-team">By DataDetectives</p>
 
-        <a className="hero-cta" href={visualizationUrl}>
-          Explore Visualization 01
-          <span aria-hidden="true">→</span>
-        </a>
+        <div className="hero-actions">
+          <a className="hero-cta" href={visualizationUrl}>
+            Explore Visualization 01 <span aria-hidden="true">→</span>
+          </a>
+          <a className="hero-cta hero-cta-secondary" href={botActivityUrl}>
+            Explore Bot Activity <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
 
       <section className="home-section" aria-labelledby="about-title">
@@ -82,10 +87,14 @@ function Home() {
               how human and bot posting patterns differ and how automated web
               traffic has changed.
             </p>
-            <a className="visualization-link" href={visualization02Url}>
-              Explore Visualization 02
-              <span aria-hidden="true">→</span>
-            </a>
+            <div className="visualization-card-actions">
+              <a className="visualization-link" href={visualization02Url}>
+                Explore Visualization 02 <span aria-hidden="true">→</span>
+              </a>
+              <a className="visualization-link visualization-link-secondary" href={botActivityUrl}>
+                Jump to bot charts <span aria-hidden="true">→</span>
+              </a>
+            </div>
             <span className="visualization-status">
               Available
             </span>
