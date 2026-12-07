@@ -180,3 +180,121 @@
   .evolution-card-controls { padding: 1.2rem; }
   .evolution-score-legend { gap: 0.35rem; }
 }
+
+/* Complementary Fox8-23 and Imperva bot activity section */
+.bots-section {
+  margin-top: clamp(4rem, 7vw, 6rem);
+  scroll-margin-top: 2rem;
+}
+
+.bots-section-header {
+  margin-bottom: 2rem;
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  border-radius: 17px;
+  background:
+    radial-gradient(circle at 90% 15%, rgba(251, 191, 36, 0.13), transparent 40%),
+    #f7faff;
+  border: 1px solid #dfe6f2;
+}
+
+.bots-section-header h2 {
+  margin: 0.7rem 0 0.9rem;
+  font-size: clamp(1.65rem, 3.2vw, 2.5rem);
+  line-height: 1.25;
+}
+
+.bots-section-header p {
+  max-width: 83ch;
+  color: #53637c;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.bots-stat-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+.bots-stat-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem;
+  border: 1px solid #dce7f9;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.bots-stat-row strong {
+  font-size: 1.7rem;
+  color: #002677;
+}
+
+.bots-stat-row span {
+  font-size: 0.83rem;
+  color: #64748b;
+  line-height: 1.45;
+}
+
+.bots-key-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  width: 100%;
+  max-width: 900px;
+}
+
+.bots-key-stats > div {
+  display: flex;
+  flex: 1 1 230px;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid #dbeafe;
+  border-radius: 9px;
+  background: #eff6ff;
+  color: #475569;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+
+.bots-key-stats strong {
+  color: #1d4ed8;
+  font-size: 0.93rem;
+}
+
+.bots-report-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem 1rem;
+  max-width: 900px;
+  padding-top: 0.6rem;
+}
+
+.bots-report-links strong {
+  flex-basis: 100%;
+  color: #51627d;
+  font-size: 0.85rem;
+}
+
+.bots-report-links a {
+  font-size: 0.8rem;
+  color: #3159a1;
+  text-decoration: underline;
+  text-underline-offset: 0.15rem;
+}
+
+.bots-report-links a:focus-visible {
+  outline: 2px solid #2563eb;
+  outline-offset: 3px;
+}
+
+@media (max-width: 650px) {
+  .bots-stat-row { grid-template-columns: 1fr; }
+  .bots-section-header { padding: 1.25rem; }
+  .bots-key-stats { flex-direction: column; }
+  .bots-key-stats > div { flex-basis: auto; }
+}
