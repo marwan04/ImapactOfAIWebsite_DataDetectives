@@ -4,6 +4,13 @@ import annualData from '../data/historical_transparency_annual.json';
 import hourlyBoxplotJson from '../data/chart_hourly_boxplot.json';
 import hourlyActivityJson from '../data/chart_hourly_posting_activity.json';
 import impervaJson from '../data/imperva_data_export.json';
+import {
+  getHourlySummary,
+  getPostingHourSummary,
+  makeHourlyActivityFigure,
+  makePostingHourBoxFigure,
+  makeWebTrafficFigure,
+} from '../charts/botActivityInteractive';
 import './Visualization02.css';
 
 const COLORS = {
@@ -230,66 +237,6 @@ function formatFigure(rows) {
   };
 }
 
-function prebuiltPlotlyFigure(jsonObj) {
-  const rawLayout = jsonObj?.layout || {};
-  return {
-    data: jsonObj?.data || [],
-    layout: {
-      ...chartLayout({ height: 460 }),
-      boxmode: rawLayout.boxmode,
-      xaxis: {
-        ...rawLayout.xaxis,
-        title: { text: rawLayout.xaxis?.title?.text || '' },
-        fixedrange: true,
-      },
-      yaxis: {
-        ...rawLayout.yaxis,
-        title: { text: rawLayout.yaxis?.title?.text || '' },
-        gridcolor: '#e3e9f3',
-        zeroline: false,
-        fixedrange: true,
-      },
-    },
-  };
-}
-
-function impervaTrafficFigure(rows, metricUnits) {
-  const series = [
-    { key: 'bad_bot', label: 'Bad bot', color: '#dc2626' },
-    { key: 'good_bot', label: 'Good bot', color: '#e87942' },
-    { key: 'human', label: 'Human', color: '#2563eb' },
-  ];
-
-  return {
-    data: series.map(({ key, label, color }) => ({
-      type: 'scatter',
-      mode: 'lines+markers',
-      name: label,
-      x: rows.map((row) => String(row.data_year)),
-      y: rows.map((row) => row[key]),
-      customdata: rows.map((row) => [row.report_year]),
-      line: { color, width: 3 },
-      marker: { color, size: 9, line: { width: 2, color: '#fff' } },
-      hovertemplate: `<b>${label} · Data Year %{x}</b><br>%{y:.1f}% of internet traffic<br>Report year: %{customdata[0]}<extra></extra>`,
-    })),
-    layout: {
-      ...chartLayout({ height: 460 }),
-      xaxis: {
-        title: { text: 'Data year' },
-        type: 'category',
-        fixedrange: true,
-      },
-      yaxis: {
-        title: { text: metricUnits || 'Percentage of Total Internet Traffic (%)' },
-        range: [0, 75],
-        ticksuffix: '%',
-        gridcolor: '#e3e9f3',
-        zeroline: false,
-        fixedrange: true,
-      },
-    },
-  };
-}
 function FilterButtons({ label, value, options, onChange }) {
   return (
     <div className="evolution-filters">
@@ -314,6 +261,18 @@ const platformOptions = [
   { value: 'all', label: 'Both platforms' },
   { value: 'Instagram', label: 'Instagram' },
   { value: 'TikTok', label: 'TikTok' },
+];
+
+const botFocusOptions = [
+  { value: 'all', label: 'Show both groups' },
+  { value: 'human', label: 'Highlight humans' },
+  { value: 'bot', label: 'Highlight bots' },
+];
+const webTrafficOptions = [
+  { value: 'all', label: 'Show all' },
+  { value: 'bad_bot', label: 'Bad bots' },
+  { value: 'good_bot', label: 'Good bots' },
+  { value: 'human', label: 'Human traffic' },
 ];
 
 function ChartSection({
@@ -352,6 +311,10 @@ function Visualization02() {
   const [platformFilter, setPlatformFilter] = useState('all');
   const [disclosurePlatform, setDisclosurePlatform] = useState('all');
   const [formatPlatform, setFormatPlatform] = useState('all');
+  const [botHourFocus, setBotHourFocus] = useState('all');
+  const [hourlyFocus, setHourlyFocus] = useState('all');
+  const [showPostingPoints, setShowPostingPoints] = useState(false);
+  const [trafficFocus, setTrafficFocus] = useState('all');
 
   const years = useMemo(
     () => (annualData?.rows || []).filter((row) => YEAR_OPTIONS.includes(row.year)),
@@ -371,12 +334,20 @@ function Visualization02() {
     [years, formatPlatform]
   );
   const composition = useMemo(() => formatFigure(compositionRows), [compositionRows]);
-  const hourlyBoxplot = useMemo(() => prebuiltPlotlyFigure(hourlyBoxplotJson), []);
-  const hourlyActivity = useMemo(() => prebuiltPlotlyFigure(hourlyActivityJson), []);
-  const impervaTraffic = useMemo(
-    () => impervaTrafficFigure(impervaJson?.traffic_data || [], impervaJson?.metric_units),
-    []
+  const hourlyBoxplot = useMemo(
+    () => makePostingHourBoxFigure(hourlyBoxplotJson, botHourFocus, showPostingPoints),
+    [botHourFocus, showPostingPoints]
   );
+  const hourlyActivity = useMemo(
+    () => makeHourlyActivityFigure(hourlyActivityJson, hourlyFocus),
+    [hourlyFocus]
+  );
+  const impervaTraffic = useMemo(
+    () => makeWebTrafficFigure(impervaJson.traffic_data, trafficFocus),
+    [trafficFocus]
+  );
+  const postingSummaries = useMemo(() => getPostingHourSummary(hourlyBoxplotJson), []);
+  const hourlySummaries = useMemo(() => getHourlySummary(hourlyActivityJson), []);
 
   const plottedPosts = countIn(years, (row) => row.posts);
   const disclosurePosts = countIn(disclosureRows, (row) => row.posts);
@@ -486,57 +457,125 @@ function Visualization02() {
         </ChartSection>
       </section>
 
-      <section className="bots-section" id="bots-on-social-media" aria-label="Bots on social media">
+      <section className="bots-section" id="bots-on-social-media" aria-labelledby="bots-section-title">
         <header className="bots-section-header">
-          <span className="viz-section-label">04 / SOCIAL MEDIA BOTS</span>
-          <h2>Bots on Social Media</h2>
-          <p>Three charts exploring posting hours and automated bot traffic.</p>
+          <span className="viz-section-label">04 / AUTOMATED ACTIVITY</span>
+          <h2 id="bots-section-title">When Do Bots Post, and How Much Web Traffic Is Automated?</h2>
+          <p>
+            We now move from AI-content disclosure to automated behavior.
+            The first two charts compare daily posting hours in the specific Fox8-23
+            human and bot samples. The third uses separate Imperva reports to show
+            changes in observed worldwide web traffic. These datasets measure
+            different things and must not be interpreted as the same population.
+          </p>
+          <div className="bots-stat-row">
+            <div><strong>1,140</strong><span>Bot accounts in boxplot</span></div>
+            <div><strong>1,139</strong><span>Human accounts in boxplot</span></div>
+            <div><strong>24</strong><span>Hourly values per group</span></div>
+          </div>
         </header>
 
         <div className="evolution-chart-list">
           <ChartSection
             id="bot-hourly-boxplot"
             index={4}
-            title={hourlyBoxplotJson?.layout?.title?.text || 'Distribution of Individual User Average Posting Hours: Humans vs. Bots'}
-            description="Spread of average posting hours (UTC) across human and bot accounts."
+            title="When Does the Average Account Post?"
+            description="Distribution of the mean UTC hour of observed posts for each account in the Fox8-23 sample."
+            controls={
+              <>
+                <FilterButtons label="Explore account groups" value={botHourFocus} options={botFocusOptions} onChange={setBotHourFocus} />
+                <FilterButtons label="Individual accounts" value={showPostingPoints ? 'points' : 'boxes'} options={[
+                  { value: 'boxes', label: 'Boxplot only' },
+                  { value: 'points', label: 'Show individual points' },
+                ]} onChange={(option) => setShowPostingPoints(option === 'points')} />
+                <div className="bots-key-stats" aria-live="polite">
+                  {postingSummaries.map((group) => (
+                    <div key={group.group}>
+                      <strong>{group.group === 'bot' ? 'Bots' : 'Humans'}</strong>
+                      <span>Median average posting hour: {group.median.toFixed(2)} UTC</span>
+                      <span>{group.accounts.toLocaleString()} accounts</span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            }
+            note="Each value is the arithmetic mean of recorded UTC posting hours for one account. As clock time wraps at midnight, this is not a circular mean and can obscure overnight schedules. The boxplot does not measure frequency or posting intervals. Human and bot samples were collected in different periods."
             sourceUrl="https://zenodo.org/records/8035290"
-            sourceLabel="Fox8-23 AI-powered social bot dataset · Yang & Menczer ↗"
+            sourceLabel="Source: Fox8-23 · Yang & Menczer ↗"
           >
             <div className="evolution-chart-area">
-              <Plot figure={hourlyBoxplot} ariaLabel="Box plot of average posting hours for humans vs bots." />
+              <Plot figure={hourlyBoxplot} ariaLabel="Boxplot comparing individual human and bot accounts' arithmetic average recorded UTC posting hours." />
             </div>
           </ChartSection>
 
           <ChartSection
             id="bot-hourly-activity"
             index={5}
-            title={hourlyActivityJson?.layout?.title?.text || 'Average Hourly Posting Activity: Humans vs. Bots'}
-            description="Share of group tweets by UTC hour of day for bots vs. humans."
+            title="How Does Posting Activity Vary Across the Day?"
+            description="Share of each group's recorded tweets posted at every hour (00:00–23:00 UTC)."
+            controls={
+              <>
+                <FilterButtons label="Focus on a group" value={hourlyFocus} options={botFocusOptions} onChange={setHourlyFocus} />
+                <div className="bots-key-stats" aria-live="polite">
+                  {hourlySummaries.map((group) => (
+                    <div key={group.group}>
+                      <strong>{group.group === 'bot' ? 'Bots' : 'Humans'}</strong>
+                      <span>Peak: {String(group.peakHour).padStart(2, '0')}:00 UTC</span>
+                      <span>{group.peakShare.toFixed(2)}% of sampled tweets</span>
+                    </div>
+                  ))}
+                </div>
+              </>
+            }
+            note="Each group is normalized separately to 100% across 24 hours. Lines describe the within-day distribution—not growth across calendar dates. Collection periods and account selection differ between human and bot samples."
             sourceUrl="https://zenodo.org/records/8035290"
-            sourceLabel="Fox8-23 AI-powered social bot dataset · Yang & Menczer ↗"
+            sourceLabel="Source: Fox8-23 · Yang & Menczer ↗"
           >
             <div className="evolution-chart-area">
-              <Plot figure={hourlyActivity} ariaLabel="Line chart of hourly posting activity for humans vs bots." />
+              <Plot figure={hourlyActivity} ariaLabel="Hourly line chart of the percentage of recorded tweets at each UTC hour for human and bot account groups." />
             </div>
           </ChartSection>
 
           <ChartSection
             id="bot-imperva-traffic"
             index={6}
-            title="Internet Traffic Share: Bad Bots, Good Bots, and Humans"
-            description="Percentage of total internet traffic by account type across data years."
-            sourceUrl="https://www.imperva.com/blog/bad-bot-report-2020-bad-bots-strike-back/ "
-            sourceLabel="Source: Imperva Traffic Export 2020↗"
+            title="How Much Observed Web Traffic Comes From Bots?"
+            description="Bad-bot, good-bot, and human shares in Imperva's annual web-traffic observations, by measured data year."
+            controls={
+              <>
+                <FilterButtons label="Focus on traffic category" value={trafficFocus} options={webTrafficOptions} onChange={setTrafficFocus} />
+                <div className="bots-key-stats" aria-live="polite">
+                  <div><strong>2024</strong><span>Bad bots: 37% · Good bots: 14% · Humans: 49%</span></div>
+                  <div><strong>2025</strong><span>Bad bots: 40% · Good bots: 13% · Humans: 47%</span></div>
+                </div>
+                <div className="bots-report-links">
+                  <strong>Official annual report references</strong>
+                  {impervaJson.traffic_data.map((record) => (
+                    <a key={record.report_year} href={record.source_url} target="_blank" rel="noopener noreferrer">
+                      {record.report_year} report · {record.data_year} data ↗
+                    </a>
+                  ))}
+                </div>
+              </>
+            }
+            note="Unlike Fox8-23, these annual reports analyze observed web requests, not tweets or social-media accounts. Bad bots are a subset of automated traffic. Report years lag the measured traffic years. Percentages are rounded and sample methodologies may change between reports."
+            sourceUrl="https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/"
+            sourceLabel="Source: Imperva / Thales annual Bad Bot Reports ↗"
           >
             <div className="evolution-chart-area">
-              <Plot figure={impervaTraffic} ariaLabel="Line chart of bad bot, good bot, and human traffic over time." />
+              <Plot figure={impervaTraffic} ariaLabel="Line chart showing Imperva bad bot, good bot and human shares of observed web traffic from 2019 through 2025." />
             </div>
           </ChartSection>
         </div>
       </section>
 
       <footer className="viz-page-footer">
-        <p>Source: <a href={SOURCE_URL} target="_blank" rel="noopener noreferrer">Zenodo historical AI posts</a>. All statistics were calculated from the 307-row source spreadsheet. No post-level identities or links are included in the plotted export.</p>
+        <p>
+          The transparency charts use the historical AI-post sample; the two
+          daily posting charts use Fox8-23 accounts; web-traffic statistics
+          come from independent Imperva reports. These samples are not
+          interchangeable or representative of all online activity.
+        </p>
         <a href="#main-content">Back to top ↑</a>
       </footer>
     </main>
