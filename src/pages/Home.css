@@ -156,3 +156,52 @@
   display: block;
   width: fit-content;
 }
+
+/* Home entry points for the new bot activity section */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+.hero-actions .hero-cta {
+  margin-top: 0;
+}
+
+.hero-cta-secondary {
+  color: #002677;
+  background: #e8efff;
+  border: 1px solid #c9d8f6;
+}
+
+.hero-cta-secondary:hover {
+  background: #dce8ff;
+}
+
+.visualization-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.3rem;
+}
+
+.visualization-link-secondary {
+  color: #3159a1;
+}
+
+@media (max-width: 600px) {
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+  }
+  .hero-actions .hero-cta {
+    justify-content: center;
+  }
+  .visualization-card-actions {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+}

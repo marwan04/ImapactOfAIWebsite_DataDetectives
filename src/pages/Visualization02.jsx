@@ -308,6 +308,17 @@ function ChartSection({
 }
 
 function Visualization02() {
+  useEffect(() => {
+    // When this React page first mounts, the hash target may not exist yet
+    // during the browser's native anchor scroll on GitHub Pages.
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return undefined;
+    const frame = window.requestAnimationFrame(() => {
+      document.getElementById(id)?.scrollIntoView({ block: 'start' });
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
+
   const [platformFilter, setPlatformFilter] = useState('all');
   const [disclosurePlatform, setDisclosurePlatform] = useState('all');
   const [formatPlatform, setFormatPlatform] = useState('all');
