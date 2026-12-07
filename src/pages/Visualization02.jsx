@@ -361,7 +361,8 @@ function Visualization02() {
         <span className="viz-eyebrow">DATADETECTIVES / VISUALIZATION 02</span>
         <h1>The Evolution of AI Transparency</h1>
         <p className="viz-intro">
-          From labels to content formats: explore how transparency varies across a collected sample of AI-generated historical posts.
+          From AI-disclosure trends to automated activity: explore changing content
+          formats, daily bot and human posting rhythms, and global web traffic.
         </p>
         <nav className="viz-navigation" aria-label="New chart sections">
           <a href="#disclosure-timeline">01 · Disclosure over time</a>
@@ -492,7 +493,9 @@ function Visualization02() {
                   {postingSummaries.map((group) => (
                     <div key={group.group}>
                       <strong>{group.group === 'bot' ? 'Bots' : 'Humans'}</strong>
-                      <span>Median average posting hour: {group.median.toFixed(2)} UTC</span>
+                      <span>
+                        Median average posting hour: {String(Math.floor(group.median)).padStart(2, '0')}:{String(Math.round((group.median % 1) * 60)).padStart(2, '0')} UTC
+                      </span>
                       <span>{group.accounts.toLocaleString()} accounts</span>
                     </div>
                   ))}
