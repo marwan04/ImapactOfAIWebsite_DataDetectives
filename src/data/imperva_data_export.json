@@ -4,42 +4,42 @@
     {
       "report_year": 2020,
       "data_year": 2019,
-      "bad_bot": 24.1,
-      "good_bot": 13.1,
-      "human": 62.8,
-      "source_url": "https://www.imperva.com/blog/bad-bot-report-2020-bad-bots-strike-back/"
+      "bad_bot": 24,
+      "good_bot": 13,
+      "human": 63,
+      "source_url": "https://www.imperva.com/resources/wp-content/uploads/sites/6/reports/2025-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2021,
       "data_year": 2020,
-      "bad_bot": 25.6,
-      "good_bot": 15.2,
-      "human": 59.2,
-      "source_url": "https://www.imperva.com/resources/reports/2022-Imperva-Bad-Bot-Report.pdf"
+      "bad_bot": 26,
+      "good_bot": 15,
+      "human": 59,
+      "source_url": "https://www.imperva.com/resources/wp-content/uploads/sites/6/reports/2025-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2022,
       "data_year": 2021,
-      "bad_bot": 27.7,
-      "good_bot": 14.6,
-      "human": 57.7,
-      "source_url": "https://www.imperva.com/resources/reports/2022-Imperva-Bad-Bot-Report.pdf"
+      "bad_bot": 28,
+      "good_bot": 15,
+      "human": 58,
+      "source_url": "https://www.imperva.com/resources/wp-content/uploads/sites/6/reports/2025-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2023,
       "data_year": 2022,
-      "bad_bot": 30.2,
-      "good_bot": 17.3,
-      "human": 52.6,
-      "source_url": "https://www.imperva.com/resources/reports/2023-Imperva-Bad-Bot-Report.pdf"
+      "bad_bot": 30,
+      "good_bot": 17,
+      "human": 53,
+      "source_url": "https://www.imperva.com/resources/wp-content/uploads/sites/6/reports/2025-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2024,
       "data_year": 2023,
-      "bad_bot": 32,
-      "good_bot": 17.6,
-      "human": 50.4,
-      "source_url": "https://www.imperva.com/company/press_releases/bots-make-up-half-of-all-internet-traffic-globally/"
+      "bad_bot": 33,
+      "good_bot": 18,
+      "human": 50,
+      "source_url": "https://www.imperva.com/resources/wp-content/uploads/sites/6/reports/2025-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2025,
@@ -47,7 +47,7 @@
       "bad_bot": 37,
       "good_bot": 14,
       "human": 49,
-      "source_url": "https://www.imperva.com/resources/reports/2025-Bad-Bot-Report.pdf"
+      "source_url": "https://www.imperva.com/resources/wp-content/uploads/sites/6/reports/2025-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2026,
@@ -58,7 +58,17 @@
       "source_url": "https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/"
     }
   ],
-  "description": "Shares of observed global web traffic from successive Imperva/Thales annual Bad Bot Reports; not social media account activity and not representative of the entire Internet. Years refer to activity measured, not publication years.",
-  "note": "Reported percentages use each annual report's rounding. Totals can differ slightly from 100% (e.g., 2022 sums to 100.1%). Bad bots and good bots together constitute automated traffic.",
-  "verified_on": "2026-12-07"
+  "description": "Percentage shares of web traffic reported by Imperva / Thales (2019–2025 data years). Earlier six annual data points follow the published historical trend in the 2025 Bad Bot Report, p. 3; 2025 uses the 2026 Bad Bot Report. This does not measure tweets, users, social media, or the entire internet.",
+  "note": "The chart shows the reports' rounded whole-number shares. In 2021 the displayed rounded shares sum to 101%; this is a source-rounding effect, not a recalculation. Reporting year is one year after data year.",
+  "verified_on": "2026-12-07",
+  "report_sources": [
+    {
+      "label": "2025 Bad Bot Report, p. 3 (2019–2024 data)",
+      "url": "https://www.imperva.com/resources/wp-content/uploads/sites/6/reports/2025-Bad-Bot-Report.pdf"
+    },
+    {
+      "label": "2026 Bad Bot Report (2025 data)",
+      "url": "https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/"
+    }
+  ]
 }
