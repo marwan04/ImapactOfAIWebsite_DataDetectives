@@ -550,15 +550,15 @@ function Visualization02() {
                 </div>
                 <div className="bots-report-links">
                   <strong>Official annual report references</strong>
-                  {impervaJson.traffic_data.map((record) => (
-                    <a key={record.report_year} href={record.source_url} target="_blank" rel="noopener noreferrer">
-                      {record.report_year} report · {record.data_year} data ↗
+                  {impervaJson.report_sources.map((report) => (
+                    <a key={report.url} href={report.url} target="_blank" rel="noopener noreferrer">
+                      {report.label} ↗
                     </a>
                   ))}
                 </div>
               </>
             }
-            note="Unlike Fox8-23, these annual reports analyze observed web requests, not tweets or social-media accounts. Bad bots are a subset of automated traffic. Report years lag the measured traffic years. Percentages are rounded and sample methodologies may change between reports."
+            note="Unlike Fox8-23, these annual reports analyze observed web requests, not tweets or social-media accounts. Bad bots are a subset of automated traffic. Report years lag the measured traffic years. Percentages are rounded (some annual totals are 101%) and sample methodologies may change between reports."
             sourceUrl="https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/"
             sourceLabel="Source: Imperva / Thales annual Bad Bot Reports ↗"
           >
