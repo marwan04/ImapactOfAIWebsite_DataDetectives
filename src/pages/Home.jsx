@@ -78,8 +78,9 @@ function Home() {
             <span className="visualization-number">02</span>
             <h3>The Evolution of AI Transparency</h3>
             <p>
-              Explore AI-labeling trends, individual disclosure patterns,
-              and changing image/video formats in a 307-post sample.
+              Follow AI disclosure and content formats over time, then explore
+              how human and bot posting patterns differ and how automated web
+              traffic has changed.
             </p>
             <a className="visualization-link" href={visualization02Url}>
               Explore Visualization 02
