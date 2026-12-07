@@ -6,49 +6,59 @@
       "data_year": 2019,
       "bad_bot": 24.1,
       "good_bot": 13.1,
-      "human": 62.8
+      "human": 62.8,
+      "source_url": "https://www.imperva.com/blog/bad-bot-report-2020-bad-bots-strike-back/"
     },
     {
       "report_year": 2021,
       "data_year": 2020,
       "bad_bot": 25.6,
       "good_bot": 15.2,
-      "human": 59.2
+      "human": 59.2,
+      "source_url": "https://www.imperva.com/resources/reports/2022-Imperva-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2022,
       "data_year": 2021,
       "bad_bot": 27.7,
       "good_bot": 14.6,
-      "human": 57.7
+      "human": 57.7,
+      "source_url": "https://www.imperva.com/resources/reports/2022-Imperva-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2023,
       "data_year": 2022,
       "bad_bot": 30.2,
       "good_bot": 17.3,
-      "human": 52.5
+      "human": 52.6,
+      "source_url": "https://www.imperva.com/resources/reports/2023-Imperva-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2024,
       "data_year": 2023,
-      "bad_bot": 32.0,
+      "bad_bot": 32,
       "good_bot": 17.6,
-      "human": 50.4
+      "human": 50.4,
+      "source_url": "https://www.imperva.com/company/press_releases/bots-make-up-half-of-all-internet-traffic-globally/"
     },
     {
       "report_year": 2025,
       "data_year": 2024,
-      "bad_bot": 34.2,
-      "good_bot": 18.3,
-      "human": 47.5
+      "bad_bot": 37,
+      "good_bot": 14,
+      "human": 49,
+      "source_url": "https://www.imperva.com/resources/reports/2025-Bad-Bot-Report.pdf"
     },
     {
       "report_year": 2026,
       "data_year": 2025,
-      "bad_bot": 36.5,
-      "good_bot": 19.0,
-      "human": 44.5
+      "bad_bot": 40,
+      "good_bot": 13,
+      "human": 47,
+      "source_url": "https://www.imperva.com/blog/bad-bot-report-2026-bots-agentic-age/"
     }
-  ]
+  ],
+  "description": "Shares of observed global web traffic from successive Imperva/Thales annual Bad Bot Reports; not social media account activity and not representative of the entire Internet. Years refer to activity measured, not publication years.",
+  "note": "Reported percentages use each annual report's rounding. Totals can differ slightly from 100% (e.g., 2022 sums to 100.1%). Bad bots and good bots together constitute automated traffic.",
+  "verified_on": "2026-12-07"
 }
