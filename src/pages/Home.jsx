@@ -26,8 +26,8 @@ function Home() {
           <a className="hero-cta" href={visualizationUrl}>
             Explore Visualization 01 <span aria-hidden="true">→</span>
           </a>
-          <a className="hero-cta hero-cta-secondary" href={botActivityUrl}>
-            Explore Bot Activity <span aria-hidden="true">→</span>
+          <a className="hero-cta" href={visualization02Url}>
+            Explore Visualization 02 <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>
