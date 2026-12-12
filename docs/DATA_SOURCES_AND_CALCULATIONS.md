@@ -80,7 +80,7 @@ The displayed values are published rounded traffic-share percentages, not percen
 
 **17. Where Is Generative AI Being Used? — world choropleth**
 
-**Source:** [Microsoft AI Diffusion Report](https://github.com/microsoft/ai-diffusion-report) / [Q2 2026 country CSV](https://github.com/microsoft/ai-diffusion-report/blob/main/data/AI_Diffusion_Q22026_Update.csv). Related [technical paper](https://doi.org/10.48550/arXiv.2511.02781). Source license: MIT.
+**Source:** [Microsoft AI Diffusion Report](https://github.com/microsoft/ai-diffusion-report) / [Q2 2026 country CSV](https://github.com/microsoft/ai-diffusion-report/blob/507c31611c2af77abf44de43036f3ea1d599c248/data/AI_Diffusion_Q22026_Update.csv). Related [technical paper](https://doi.org/10.48550/arXiv.2511.02781). Source license: MIT (see [license](licenses/MICROSOFT_AI_DIFFUSION_MIT.md)). Source verified 12 December 2026; frozen at commit `507c31611c2af77abf44de43036f3ea1d599c248`.
 
 **Committed export:** `src/data/ai_diffusion_q2_2026.json`; **147 economies**, with estimates in **H1 2025, H2 2025, Q1 2026, Q2 2026**.
 
@@ -91,16 +91,18 @@ The displayed values are published rounded traffic-share percentages, not percen
 2. Remove each `%` suffix and parse as numeric *percentage* (e.g., `73.3%` becomes `73.3`, not `0.733`).
 3. Match country/economy display names to ISO 3166-1 alpha-3 identifiers, using [country-code reference](https://github.com/datasets/country-codes) and explicit aliases for naming variants.
 4. Render each row's **unmodified** percentage on a Plotly `choropleth` using `locationmode: 'ISO-3'` and **Natural Earth** projection.
-5. Apply a **fixed 0–80% scale** to all four periods; economies with no data are gray. Changing period does not interpolate or aggregate countries.
+5. Apply a **fixed 0–80% scale** to all four periods; economies with no data are gray. Changing period does not interpolate or aggregate countries. The basemap is a locally bundled [Plotly v4.3.1 UN-derived 1:110m TopoJSON](https://github.com/plotly/plotly.js/blob/v4.3.1/dist/topojson/world_110m.json) at `public/maps/world_110m.json` (see [Plotly license](licenses/PLOTLY_MIT.txt) and [boundary methodology](https://plotly.com/blog/improved-map-accuracy-plotlyjs-un-geodata/)). 146 source economies match country polygons. Singapore (no polygon at this resolution) is shown by a point at 103.82° E, 1.35° N using the same color scale. Boundaries do not imply a position on territorial status.
 6. Hover shows the selected economy, period and percentage; the side panel shows that economy's four source percentages.
 
-**Displayed computations:** The selected economy's change since H1 2025 is **percentage-point change** = `selected_period_value − h1_2025_value`. Ranking sorts the **147 source economies** by the chosen period's reported value (descending). Example from the Q2 2026 CSV: **United Arab Emirates: 73.3%**, **Singapore: 64.3%**; these are source estimates and not independently measured by our team.
+**Displayed computations:** The selected economy's change since H1 2025 is **percentage-point change** = `selected_period_value − h1_2025_value`. Rank = 1 + the number of the **147 source economies** with a strictly higher percentage in the selected period. Equal values share rank; the top-five list sorts descending with alphabetical tie-breaking. Example from the Q2 2026 CSV: **United Arab Emirates: 73.3%**, **Singapore: 64.3%**; these are source estimates and not independently measured by our team.
 
-**Limitations:** Estimates are model-based and may be updated by Microsoft. Missing or omitted economies should **not** be assigned 0%; the map's country polygons may not cover some territories as independent shapes. Geographic comparisons can reflect differing access and measurement adjustments.
+**Limitations:** Estimates are model-based and may be updated by Microsoft. Missing or omitted economies should **not** be assigned 0%; the map's country polygons may not cover some territories as independent shapes. Geographic comparisons can reflect differing access and measurement adjustments. The geometry does not depict exact local borders.
+
+**Verification:** All 588 source percentages (147 × 4) and economy names were checked against the pinned CSV; no mismatches were found. The 147 ISO-3 codes are unique. Run `python3 scripts/verify_map_data.py /path/to/AI_Diffusion_Q22026_Update.csv` to repeat the comparison and geometry coverage checks. Bundled geometry removes dependence on the map CDN.
 
 ## Reproducibility and cautions
 
 - **Presentation is reproducible** from the committed JSON and chart helpers for all 17 charts. **Original raw estimation/aggregation** is *not* independently reproducible for some team-exported Fox8 and Kaggle summaries; do not claim otherwise.
 - **Data-source boundaries:** historical posts, survey perceptions, Fox8 social-media accounts, Imperva observed web traffic, and Microsoft AI diffusion estimates are unrelated measurement samples.
 - **Intentionally excluded:** the extra `src/data/plot (1).json` contains seven user-location counts but lacks location names, so it cannot legitimately be plotted geographically without restoring identifiers.
-- **Access:** The accompanying standalone PDF/Markdown copy may include additional per-chart values. The code/source paths above are the maintained technical reference; no original README changes are required.
+- **Access:** The repository reference is the maintained technical index; the separate methodology document provides additional per-chart explanations and values.

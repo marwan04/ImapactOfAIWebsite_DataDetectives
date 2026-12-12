@@ -1,14 +1,14 @@
 {
   "title": "Microsoft AI Diffusion - Q2 2026 update",
   "sourceRepository": "https://github.com/microsoft/ai-diffusion-report",
-  "sourceCsv": "https://github.com/microsoft/ai-diffusion-report/blob/main/data/AI_Diffusion_Q22026_Update.csv",
-  "sourceRawCsv": "https://raw.githubusercontent.com/microsoft/ai-diffusion-report/main/data/AI_Diffusion_Q22026_Update.csv",
+  "sourceCsv": "https://github.com/microsoft/ai-diffusion-report/blob/507c31611c2af77abf44de43036f3ea1d599c248/data/AI_Diffusion_Q22026_Update.csv",
+  "sourceRawCsv": "https://raw.githubusercontent.com/microsoft/ai-diffusion-report/507c31611c2af77abf44de43036f3ea1d599c248/data/AI_Diffusion_Q22026_Update.csv",
   "sourceMetric": "Estimated percentage of working-age people who used generative AI in the stated period",
   "denominator": "Working-age population (ages 15-64); Microsoft's model uses anonymized telemetry and population/device/internet-penetration adjustments",
   "sourceLicense": "MIT",
   "sourceRows": 147,
   "transformation": "Strip the percent sign and parse each value as a number (percentage points). No country aggregates are calculated. ISO-3 codes were matched via standard country codes with explicit aliases for naming variants.",
-  "geographyNote": "ISO-3 choropleth; countries without an estimate remain neutral grey. Some territories may not be represented as separate polygons by the map geometry.",
+  "geographyNote": "Plotly v4.3.1 UN-derived 1:110m country polygons matched via ISO-3; Singapore is shown as a same-scale colored point (103.82 degrees E, 1.35 degrees N). Countries without reported values are gray.",
   "periods": [
     {
       "key": "h1_2025",
@@ -1351,5 +1351,7 @@
       "q1_2026": 5.7,
       "q2_2026": 6.1
     }
-  ]
+  ],
+  "sourceRevision": "507c31611c2af77abf44de43036f3ea1d599c248",
+  "sourceVerifiedOn": "2026-12-12"
 }

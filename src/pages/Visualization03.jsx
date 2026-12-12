@@ -6,6 +6,16 @@ import './Visualization03.css';
 const PERIODS = aiDiffusion.periods;
 const COUNTRIES = aiDiffusion.countries;
 const DEFAULT_PERIOD = 'q2_2026';
+const COLOR_SCALE = [
+  [0.0, '#e8f3ff'],
+  [0.2, '#c6e2fc'],
+  [0.4, '#8fc2f1'],
+  [0.6, '#4d8cda'],
+  [0.8, '#225db0'],
+  [1.0, '#12316b'],
+];
+// Singapore is not present in Plotly's 1:110m country polygons.
+const SINGAPORE = COUNTRIES.find((country) => country.iso3 === 'SGP');
 
 const formatPercent = (value) => `${value.toFixed(1)}%`;
 const formatChange = (value) =>
@@ -14,30 +24,27 @@ const formatChange = (value) =>
 function createMapFigure(period) {
   const periodLabel = PERIODS.find((item) => item.key === period)?.label ?? period;
 
+  const polygonCountries = COUNTRIES.filter((country) => country.iso3 !== 'SGP');
+
   return {
     data: [{
       type: 'choropleth',
       locationmode: 'ISO-3',
-      locations: COUNTRIES.map((country) => country.iso3),
-      z: COUNTRIES.map((country) => country[period]),
-      text: COUNTRIES.map((country) => country.economy),
-      customdata: COUNTRIES.map((country) => [country.h1_2025]),
+      locations: polygonCountries.map((country) => country.iso3),
+      z: polygonCountries.map((country) => country[period]),
+      text: polygonCountries.map((country) => country.economy),
+      customdata: polygonCountries.map((country) => [country.h1_2025]),
       zmin: 0,
       zmax: 80,
       autocolorscale: false,
-      colorscale: [
-        [0.0, '#e8f3ff'],
-        [0.2, '#c6e2fc'],
-        [0.4, '#8fc2f1'],
-        [0.6, '#4d8cda'],
-        [0.8, '#225db0'],
-        [1.0, '#12316b'],
-      ],
+      colorscale: COLOR_SCALE,
       marker: { line: { color: '#ffffff', width: 0.45 } },
       colorbar: {
         title: { text: 'Usage (%)', side: 'top' },
+        orientation: 'h',
+        x: 0.5, xanchor: 'center', y: 0, yanchor: 'bottom',
         len: 0.72,
-        thickness: 15,
+        thickness: 12,
         outlinewidth: 0,
         ticksuffix: '%',
         tickfont: { size: 11 },
@@ -48,13 +55,35 @@ function createMapFigure(period) {
         'Estimated generative AI usage: %{z:.1f}%<br>' +
         'H1 2025 baseline: %{customdata[0]:.1f}%' +
         '<extra></extra>',
+    }, {
+      type: 'scattergeo',
+      mode: 'markers',
+      lon: [103.82],
+      lat: [1.35],
+      text: [SINGAPORE.economy],
+      customdata: [[SINGAPORE[period], SINGAPORE.h1_2025, SINGAPORE.iso3]],
+      marker: {
+        size: 9,
+        color: [SINGAPORE[period]],
+        cmin: 0,
+        cmax: 80,
+        colorscale: COLOR_SCALE,
+        line: { color: '#ffffff', width: 1 },
+      },
+      showlegend: false,
+      hovertemplate:
+        '<b>%{text}</b><br>' +
+        `Period: ${periodLabel}<br>` +
+        'Estimated generative AI usage: %{customdata[0]:.1f}%<br>' +
+        'H1 2025 baseline: %{customdata[1]:.1f}%' +
+        '<extra></extra>',
     }],
     layout: {
-      height: 585,
       margin: { l: 12, r: 12, t: 12, b: 12 },
       font: { family: 'Fira Sans, Arial, sans-serif', color: '#253550' },
       geo: {
         scope: 'world',
+        domain: { y: [0.18, 1] },
         projection: { type: 'natural earth', scale: 1.03 },
         showframe: false,
         showcoastlines: false,
@@ -76,44 +105,67 @@ function createMapFigure(period) {
 
 function WorldMap({ figure, onCountrySelect }) {
   const elementRef = useRef(null);
+  const [failedFigure, setFailedFigure] = useState(null);
 
   useEffect(() => {
-    const element = elementRef.current;
-    if (!element) return undefined;
+    const container = elementRef.current;
+    if (!container) return undefined;
+
+    // Give each render its own node so pending Plotly loads cannot interfere
+    // with a later period change or React's StrictMode effect cleanup.
+    const element = document.createElement('div');
+    element.className = 'worldmap-graph';
+    container.replaceChildren(element);
     let cancelled = false;
+    let observer;
 
     Plotly.newPlot(element, figure.data, figure.layout, {
       responsive: true,
       displayModeBar: false,
       displaylogo: false,
       scrollZoom: false,
+      topojsonURL: `${import.meta.env.BASE_URL}maps/`,
     }).then((graph) => {
-      if (cancelled) return;
+      if (cancelled) {
+        Plotly.purge(element);
+        return;
+      }
       graph.on('plotly_click', (event) => {
-        const iso3 = event.points?.[0]?.location;
+        const point = event.points?.[0];
+        const iso3 = point?.location ?? point?.customdata?.[2];
         if (typeof iso3 === 'string') onCountrySelect(iso3);
       });
+      observer = new ResizeObserver(() => {
+        if (!cancelled) Plotly.Plots.resize(element);
+      });
+      observer.observe(container);
+    }).catch(() => {
+      if (!cancelled) setFailedFigure(figure);
+      Plotly.purge(element);
     });
-
-    const observer = new ResizeObserver(() => {
-      if (!cancelled) Plotly.Plots.resize(element);
-    });
-    observer.observe(element);
 
     return () => {
       cancelled = true;
-      observer.disconnect();
-      Plotly.purge(element);
+      observer?.disconnect();
+      element.remove();
+      if (observer) Plotly.purge(element);
     };
   }, [figure, onCountrySelect]);
 
   return (
-    <div
-      className="worldmap-plot"
-      ref={elementRef}
-      role="img"
-      aria-label="Interactive world choropleth map of estimated generative AI usage. Choose a period or country with the controls below the map."
-    />
+    <>
+      <div
+        className="worldmap-plot"
+        ref={elementRef}
+        role="img"
+        aria-label="Interactive world choropleth map of estimated generative AI usage. Choose a period or use the country selector below the map."
+      />
+      {failedFigure === figure && (
+        <p className="worldmap-error" role="status">
+          The map could not be loaded. The economy selector and rankings below remain available.
+        </p>
+      )}
+    </>
   );
 }
 
@@ -133,7 +185,7 @@ function Visualization03() {
     [period]
   );
   const selectedCountry = COUNTRIES.find((country) => country.iso3 === selectedIso) ?? COUNTRIES[0];
-  const selectedRank = ranked.findIndex((country) => country.iso3 === selectedCountry.iso3) + 1;
+  const selectedRank = 1 + ranked.filter((country) => country[period] > selectedCountry[period]).length;
   const periodLabel = PERIODS.find((item) => item.key === period)?.label ?? period;
   const change = selectedCountry[period] - selectedCountry.h1_2025;
 
@@ -196,8 +248,8 @@ function Visualization03() {
               ))}
             </div>
             <p className="worldmap-legend-note">
-              All periods use the same 0–80% color scale. Gray means no value
-              was provided or a territory is not individually drawn on the map.
+              All periods use the same 0–80% color scale. Gray means no reported estimate.
+              Singapore is shown as a colored point because it is too small for the basemap polygons.
             </p>
           </div>
 
@@ -218,7 +270,7 @@ function Visualization03() {
               <div className="worldmap-selected-stat" aria-live="polite">
                 <strong>{formatPercent(selectedCountry[period])}</strong>
                 <span>Estimated usage · {selectedCountry.economy} · {periodLabel}</span>
-                <span>Rank {selectedRank} of {COUNTRIES.length} economies</span>
+                <span>Rank {selectedRank} of {COUNTRIES.length} reporting economies (ties share rank)</span>
                 <span>Change since H1 2025: {formatChange(change)}</span>
               </div>
 
@@ -248,7 +300,7 @@ function Visualization03() {
               </ol>
               <p>
                 Select a country on the map, use the country selector, or choose
-                one of the top five. Rankings are within the economies in the
+                one of the top five. Ties in this list are ordered alphabetically. Rankings are within the economies in the
                 released CSV, not necessarily every country in the world.
               </p>
             </div>
@@ -264,7 +316,8 @@ function Visualization03() {
           the selected period. We retain the source's country values and convert
           percentage strings into numbers; we do not calculate national averages
           or extrapolate values for missing places. Country names are matched to
-          ISO-3 codes for the geographic map.
+          ISO-3 codes for the geographic map. The local basemap uses Plotly's UN-derived
+          1:110m boundaries; the point for Singapore uses the same color scale.
         </p>
         <p>
           Microsoft describes AI diffusion as estimated use by working-age people
@@ -276,6 +329,7 @@ function Visualization03() {
         <div className="worldmap-references">
           <a href={aiDiffusion.sourceCsv} target="_blank" rel="noopener noreferrer">Original Microsoft dataset ↗</a>
           <a href={aiDiffusion.sourceRepository} target="_blank" rel="noopener noreferrer">Source and methodology ↗</a>
+          <a href="https://plotly.com/blog/improved-map-accuracy-plotlyjs-un-geodata/" target="_blank" rel="noopener noreferrer">Map boundaries ↗</a>
           <a href="https://doi.org/10.48550/arXiv.2511.02781" target="_blank" rel="noopener noreferrer">Technical paper ↗</a>
         </div>
       </section>
@@ -284,7 +338,8 @@ function Visualization03() {
         <p>
           Data: Microsoft AI Economy Institute, Q2 2026 AI Diffusion update
           (MIT-licensed). All reported rates refer to the source estimates,
-          not findings independently measured by DataDetectives.
+          not findings independently measured by DataDetectives. Basemap: Plotly / UN geodata.
+          Boundaries do not imply any position on territorial status.
         </p>
         <a href="#main-content">Back to top ↑</a>
       </footer>

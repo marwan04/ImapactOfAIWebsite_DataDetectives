@@ -4,7 +4,7 @@
 
 DataDetectives is a React single-page application built with Vite. It will host interactive data visualizations exploring the impact of artificial intelligence.
 
-The application currently consists of a shared layout and an introductory homepage. Additional visualization pages will be introduced as course assignments progress.
+The application has a shared layout, homepage, and three interactive visualization pages. Plotly renders charts from committed JSON and chart helpers; the world map consumes a local TopoJSON asset.
 
 ## Application structure
 
@@ -16,9 +16,13 @@ src/
 │       ├── Header.css
 │       ├── Footer.jsx
 │       └── Footer.css
+├── charts/
+├── data/
 ├── pages/
 │   ├── Home.jsx
-│   └── Home.css
+│   ├── Visualization01.jsx
+│   ├── Visualization02.jsx
+│   └── Visualization03.jsx (and page styles)
 ├── App.jsx
 ├── main.jsx
 └── index.css
@@ -31,7 +35,11 @@ src/
 | `main.jsx` | Mounts the React application and imports global CSS |
 | `App.jsx` | Composes the shared layout |
 | `Header.jsx` | Displays project branding and navigation |
-| `Home.jsx` | Contains homepage content |
+| `Home.jsx` | Contains homepage content and visualization links |
+| `Visualization01.jsx` | Comparing categories: AI disclosure, trust and automated activity |
+| `Visualization02.jsx` | Time series, distributions and web traffic |
+| `Visualization03.jsx` | Interactive world choropleth with period and economy selection |
+| `public/maps/world_110m.json` | Local Plotly UN-derived country boundaries |
 | `Footer.jsx` | Displays project and university attribution |
 | `index.css` | Global styles, typography, and layout rules |
 | `Header.css` | Header-specific styles |
@@ -43,7 +51,7 @@ src/
 main.jsx
 └── App
     ├── Header
-    ├── Home
+    ├── Home / Visualization01 / Visualization02 / Visualization03
     └── Footer
 ```
 
@@ -57,10 +65,10 @@ It contains:
 
 - A hero section introducing the project.
 - An overview describing the project's objectives.
-- Placeholder cards for upcoming visualization pages.
+- Cards linking to all three visualization pages.
 - A section identifying the DataDetectives team members.
 
-The homepage uses semantic HTML and responsive CSS. Visualization topics, datasets, and navigation links will be added as the corresponding pages are developed.
+The homepage uses semantic HTML and responsive CSS. Visualization topics, datasets, and navigation are integrated; see the per-chart source reference.
 
 ## Styling conventions
 
@@ -75,15 +83,13 @@ The current layout uses a UniGe-inspired blue color scheme. A complete design sy
 
 ## Navigation
 
-The application currently displays a single Home page.
+The root route displays Home; `?page=visualization01`, `?page=visualization02`, and `?page=visualization03` render the respective pages. Query-based navigation works on GitHub Pages without server-side rewrites.
 
-React Router has not yet been installed. Routing will be introduced when secondary visualization pages are implemented.
+Visualization 03 joins reported economy values to ISO-3 country polygons, uses a fixed 0–80% color scale, and represents Singapore with a point marker. The local geometry loads from the configured Vite base path. See [DATA_SOURCES_AND_CALCULATIONS.md](DATA_SOURCES_AND_CALCULATIONS.md).
 
 ## Future development
 
-The architecture will expand to support dedicated visualization pages, reusable chart components, dataset processing, and interactive controls.
-
-These features are planned and are not part of the current implementation.
+Future assignments may introduce additional visualization pages and chart types.
 
 ## Deployment
 
