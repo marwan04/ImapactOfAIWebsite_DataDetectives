@@ -4,6 +4,7 @@ function Home() {
   // Query-based navigation works on static GitHub Pages without a server-side route.
   const visualizationUrl = `${import.meta.env.BASE_URL}?page=visualization01`;
   const visualization02Url = `${import.meta.env.BASE_URL}?page=visualization02`;
+  const visualization03Url = `${import.meta.env.BASE_URL}?page=visualization03`;
   const botActivityUrl = `${import.meta.env.BASE_URL}?page=visualization02#bots-on-social-media`;
 
   return (
@@ -28,6 +29,9 @@ function Home() {
           </a>
           <a className="hero-cta" href={visualization02Url}>
             Explore Visualization 02 <span aria-hidden="true">→</span>
+          </a>
+          <a className="hero-cta hero-cta-secondary" href={visualization03Url}>
+            Explore World Map <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>
@@ -98,6 +102,18 @@ function Home() {
             <span className="visualization-status">
               Available
             </span>
+          </article>
+          <article className="visualization-card">
+            <span className="visualization-number">03</span>
+            <h3>AI Around the World</h3>
+            <p>
+              Explore an interactive world choropleth showing estimated
+              generative AI usage in 147 economies across four periods.
+            </p>
+            <a className="visualization-link" href={visualization03Url}>
+              Explore Visualization 03 <span aria-hidden="true">→</span>
+            </a>
+            <span className="visualization-status">Available</span>
           </article>
         </div>
       </section>
