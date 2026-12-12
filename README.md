@@ -4,13 +4,13 @@
 
 An interactive website exploring the impact of artificial intelligence through data visualization. The project will evolve during the course as the team adds pages featuring different visualization types.
 
-> **Project status:** The responsive React + Vite homepage is implemented and publicly deployed through GitHub Pages. The website includes project information, visualization placeholders, and team details. Automatic deployment is configured through GitHub Actions. Interactive visualization pages will be developed as course assignments progress.
+> **Project status:** The responsive React + Vite site contains three visualization pages: AI, Social Media & Trust; Evolution of AI Transparency; and Where Is Generative AI Being Used? GitHub Pages deployment is configured through GitHub Actions.
 
 ## Project overview
 
 The objective is to build an interactive website that communicates insights about the impact of artificial intelligence using publicly available data. The site will introduce the project and its datasets, then link to dedicated visualization pages developed over the course.
 
-The specific questions, datasets, and messages for each visualization will be documented as they are selected. No visualization results are claimed at this stage.
+The sources, transformations, encodings and limitations for all 17 charts are documented in [Data Sources and Calculation Methods](docs/DATA_SOURCES_AND_CALCULATIONS.md). The map compares estimated generative AI usage across 147 reporting economies and four periods, using a fixed color scale and Natural Earth projection.
 
 ## Team
 
@@ -32,8 +32,8 @@ The specific questions, datasets, and messages for each visualization will be do
 | CSS | Global styling, typography, responsive layout, and component styles | Implemented; ongoing |
 | Git / GitHub | Version control and collaboration | In use |
 | GitHub Pages | Public hosting and deployment | Implemented |
-| D3.js or another suitable library | Interactive visualizations | To be evaluated per visualization |
-| React Router | Navigation between pages | Planned; not yet installed |
+| Plotly.js | Interactive charts and world choropleth | In use |
+| Query-based routing | Static GitHub Pages-compatible navigation | In use |
 
 ## Getting started
 
@@ -70,7 +70,7 @@ Vite template cleanup.
 
 ## Project structure
 
-The following is the **proposed target structure**, not a claim that all files already exist:
+Current high-level structure:
 
 ```text
 src/
@@ -80,14 +80,19 @@ src/
 │       ├── Header.css
 │       ├── Footer.jsx
 │       └── Footer.css
+├── charts/
+├── data/
 ├── pages/
-│   └── Home.jsx
+│   ├── Home.jsx
+│   ├── Visualization01.jsx
+│   ├── Visualization02.jsx
+│   └── Visualization03.jsx
 ├── App.jsx
 ├── main.jsx
 └── index.css
 ```
 
-The structure may evolve as the visualization assignments become clearer.
+The local basemap is in `public/maps/`; per-chart methodology is in `docs/DATA_SOURCES_AND_CALCULATIONS.md`.
 
 ## Collaboration workflow
 

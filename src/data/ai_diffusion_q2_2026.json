@@ -1,0 +1,1357 @@
+{
+  "title": "Microsoft AI Diffusion - Q2 2026 update",
+  "sourceRepository": "https://github.com/microsoft/ai-diffusion-report",
+  "sourceCsv": "https://github.com/microsoft/ai-diffusion-report/blob/507c31611c2af77abf44de43036f3ea1d599c248/data/AI_Diffusion_Q22026_Update.csv",
+  "sourceRawCsv": "https://raw.githubusercontent.com/microsoft/ai-diffusion-report/507c31611c2af77abf44de43036f3ea1d599c248/data/AI_Diffusion_Q22026_Update.csv",
+  "sourceMetric": "Estimated percentage of working-age people who used generative AI in the stated period",
+  "denominator": "Working-age population (ages 15-64); Microsoft's model uses anonymized telemetry and population/device/internet-penetration adjustments",
+  "sourceLicense": "MIT",
+  "sourceRows": 147,
+  "transformation": "Strip the percent sign and parse each value as a number (percentage points). No country aggregates are calculated. ISO-3 codes were matched via standard country codes with explicit aliases for naming variants.",
+  "geographyNote": "Plotly v4.3.1 UN-derived 1:110m country polygons matched via ISO-3; Singapore is shown as a same-scale colored point (103.82 degrees E, 1.35 degrees N). Countries without reported values are gray.",
+  "periods": [
+    {
+      "key": "h1_2025",
+      "label": "H1 2025"
+    },
+    {
+      "key": "h2_2025",
+      "label": "H2 2025"
+    },
+    {
+      "key": "q1_2026",
+      "label": "Q1 2026"
+    },
+    {
+      "key": "q2_2026",
+      "label": "Q2 2026"
+    }
+  ],
+  "countries": [
+    {
+      "economy": "United Arab Emirates",
+      "sourceEconomy": "United Arab Emirates",
+      "iso3": "ARE",
+      "h1_2025": 59.4,
+      "h2_2025": 64,
+      "q1_2026": 70.1,
+      "q2_2026": 73.3
+    },
+    {
+      "economy": "Singapore",
+      "sourceEconomy": "Singapore",
+      "iso3": "SGP",
+      "h1_2025": 58.6,
+      "h2_2025": 60.9,
+      "q1_2026": 63.4,
+      "q2_2026": 64.3
+    },
+    {
+      "economy": "Norway",
+      "sourceEconomy": "Norway",
+      "iso3": "NOR",
+      "h1_2025": 45.3,
+      "h2_2025": 46.4,
+      "q1_2026": 48.6,
+      "q2_2026": 49.4
+    },
+    {
+      "economy": "Ireland",
+      "sourceEconomy": "Ireland",
+      "iso3": "IRL",
+      "h1_2025": 41.7,
+      "h2_2025": 44.6,
+      "q1_2026": 48.4,
+      "q2_2026": 49.9
+    },
+    {
+      "economy": "France",
+      "sourceEconomy": "France",
+      "iso3": "FRA",
+      "h1_2025": 40.9,
+      "h2_2025": 44,
+      "q1_2026": 47.8,
+      "q2_2026": 49.6
+    },
+    {
+      "economy": "Spain",
+      "sourceEconomy": "Spain",
+      "iso3": "ESP",
+      "h1_2025": 39.7,
+      "h2_2025": 41.8,
+      "q1_2026": 44.2,
+      "q2_2026": 45.1
+    },
+    {
+      "economy": "New Zealand",
+      "sourceEconomy": "New Zealand",
+      "iso3": "NZL",
+      "h1_2025": 37.6,
+      "h2_2025": 40.5,
+      "q1_2026": 43,
+      "q2_2026": 44.1
+    },
+    {
+      "economy": "United Kingdom",
+      "sourceEconomy": "United Kingdom",
+      "iso3": "GBR",
+      "h1_2025": 36.4,
+      "h2_2025": 38.9,
+      "q1_2026": 42.2,
+      "q2_2026": 43.7
+    },
+    {
+      "economy": "Netherlands",
+      "sourceEconomy": "Netherlands",
+      "iso3": "NLD",
+      "h1_2025": 36.3,
+      "h2_2025": 38.9,
+      "q1_2026": 42.1,
+      "q2_2026": 43.5
+    },
+    {
+      "economy": "Qatar",
+      "sourceEconomy": "Qatar",
+      "iso3": "QAT",
+      "h1_2025": 35.7,
+      "h2_2025": 38.3,
+      "q1_2026": 41.8,
+      "q2_2026": 43.5
+    },
+    {
+      "economy": "Australia",
+      "sourceEconomy": "Australia",
+      "iso3": "AUS",
+      "h1_2025": 34.5,
+      "h2_2025": 36.9,
+      "q1_2026": 39.5,
+      "q2_2026": 40.7
+    },
+    {
+      "economy": "Belgium",
+      "sourceEconomy": "Belgium",
+      "iso3": "BEL",
+      "h1_2025": 33.5,
+      "h2_2025": 36,
+      "q1_2026": 39,
+      "q2_2026": 40.3
+    },
+    {
+      "economy": "Israel",
+      "sourceEconomy": "Israel",
+      "iso3": "ISR",
+      "h1_2025": 33.9,
+      "h2_2025": 36.1,
+      "q1_2026": 38.1,
+      "q2_2026": 38.7
+    },
+    {
+      "economy": "Switzerland",
+      "sourceEconomy": "Switzerland",
+      "iso3": "CHE",
+      "h1_2025": 32.4,
+      "h2_2025": 34.8,
+      "q1_2026": 37.8,
+      "q2_2026": 39.1
+    },
+    {
+      "economy": "Canada",
+      "sourceEconomy": "Canada",
+      "iso3": "CAN",
+      "h1_2025": 33.5,
+      "h2_2025": 35,
+      "q1_2026": 37.3,
+      "q2_2026": 38.5
+    },
+    {
+      "economy": "South Korea",
+      "sourceEconomy": "South Korea",
+      "iso3": "KOR",
+      "h1_2025": 25.9,
+      "h2_2025": 30.7,
+      "q1_2026": 37.1,
+      "q2_2026": 40.6
+    },
+    {
+      "economy": "Sweden",
+      "sourceEconomy": "Sweden",
+      "iso3": "SWE",
+      "h1_2025": 31.2,
+      "h2_2025": 33.3,
+      "q1_2026": 36.1,
+      "q2_2026": 37.3
+    },
+    {
+      "economy": "Austria",
+      "sourceEconomy": "Austria",
+      "iso3": "AUT",
+      "h1_2025": 29.1,
+      "h2_2025": 31.4,
+      "q1_2026": 34.1,
+      "q2_2026": 35.4
+    },
+    {
+      "economy": "Hungary",
+      "sourceEconomy": "Hungary",
+      "iso3": "HUN",
+      "h1_2025": 27.9,
+      "h2_2025": 29.8,
+      "q1_2026": 32.2,
+      "q2_2026": 33.3
+    },
+    {
+      "economy": "Taiwan",
+      "sourceEconomy": "Taiwan",
+      "iso3": "TWN",
+      "h1_2025": 26.4,
+      "h2_2025": 28.4,
+      "q1_2026": 31.8,
+      "q2_2026": 33.8
+    },
+    {
+      "economy": "United States",
+      "sourceEconomy": "United States",
+      "iso3": "USA",
+      "h1_2025": 26.3,
+      "h2_2025": 28.3,
+      "q1_2026": 31.3,
+      "q2_2026": 33
+    },
+    {
+      "economy": "Denmark",
+      "sourceEconomy": "Denmark",
+      "iso3": "DNK",
+      "h1_2025": 26.6,
+      "h2_2025": 28.7,
+      "q1_2026": 31.2,
+      "q2_2026": 32.4
+    },
+    {
+      "economy": "Germany",
+      "sourceEconomy": "Germany",
+      "iso3": "DEU",
+      "h1_2025": 26.5,
+      "h2_2025": 28.6,
+      "q1_2026": 31.1,
+      "q2_2026": 32.3
+    },
+    {
+      "economy": "Poland",
+      "sourceEconomy": "Poland",
+      "iso3": "POL",
+      "h1_2025": 26.4,
+      "h2_2025": 28.5,
+      "q1_2026": 31,
+      "q2_2026": 32.3
+    },
+    {
+      "economy": "Italy",
+      "sourceEconomy": "Italy",
+      "iso3": "ITA",
+      "h1_2025": 25.8,
+      "h2_2025": 27.8,
+      "q1_2026": 30.2,
+      "q2_2026": 31.4
+    },
+    {
+      "economy": "Czech Republic",
+      "sourceEconomy": "Czech Republic",
+      "iso3": "CZE",
+      "h1_2025": 26,
+      "h2_2025": 27.8,
+      "q1_2026": 30.1,
+      "q2_2026": 31.2
+    },
+    {
+      "economy": "Bulgaria",
+      "sourceEconomy": "Bulgaria",
+      "iso3": "BGR",
+      "h1_2025": 25.4,
+      "h2_2025": 27.3,
+      "q1_2026": 29.7,
+      "q2_2026": 30.7
+    },
+    {
+      "economy": "Jordan",
+      "sourceEconomy": "Jordan",
+      "iso3": "JOR",
+      "h1_2025": 25.4,
+      "h2_2025": 27,
+      "q1_2026": 29.7,
+      "q2_2026": 31.2
+    },
+    {
+      "economy": "Finland",
+      "sourceEconomy": "Finland",
+      "iso3": "FIN",
+      "h1_2025": 25.6,
+      "h2_2025": 27.3,
+      "q1_2026": 29.5,
+      "q2_2026": 30.6
+    },
+    {
+      "economy": "Saudi Arabia",
+      "sourceEconomy": "Saudi Arabia",
+      "iso3": "SAU",
+      "h1_2025": 23.7,
+      "h2_2025": 26.2,
+      "q1_2026": 29.4,
+      "q2_2026": 31.4
+    },
+    {
+      "economy": "Slovenia",
+      "sourceEconomy": "Slovenia",
+      "iso3": "SVN",
+      "h1_2025": 24.6,
+      "h2_2025": 26.5,
+      "q1_2026": 29,
+      "q2_2026": 30.1
+    },
+    {
+      "economy": "Costa Rica",
+      "sourceEconomy": "Costa Rica",
+      "iso3": "CRI",
+      "h1_2025": 25.1,
+      "h2_2025": 26.5,
+      "q1_2026": 28.5,
+      "q2_2026": 29.7
+    },
+    {
+      "economy": "Lebanon",
+      "sourceEconomy": "Lebanon",
+      "iso3": "LBN",
+      "h1_2025": 24.8,
+      "h2_2025": 25.7,
+      "q1_2026": 27.3,
+      "q2_2026": 27.7
+    },
+    {
+      "economy": "Oman",
+      "sourceEconomy": "Oman",
+      "iso3": "OMN",
+      "h1_2025": 22.6,
+      "h2_2025": 24.2,
+      "q1_2026": 26.5,
+      "q2_2026": 27.6
+    },
+    {
+      "economy": "Vietnam",
+      "sourceEconomy": "Vietnam",
+      "iso3": "VNM",
+      "h1_2025": 21.2,
+      "h2_2025": 23.5,
+      "q1_2026": 26.5,
+      "q2_2026": 27.9
+    },
+    {
+      "economy": "Portugal",
+      "sourceEconomy": "Portugal",
+      "iso3": "PRT",
+      "h1_2025": 22.4,
+      "h2_2025": 24.2,
+      "q1_2026": 26.4,
+      "q2_2026": 27.4
+    },
+    {
+      "economy": "Slovakia",
+      "sourceEconomy": "Slovakia",
+      "iso3": "SVK",
+      "h1_2025": 22.1,
+      "h2_2025": 23.8,
+      "q1_2026": 26.1,
+      "q2_2026": 27.1
+    },
+    {
+      "economy": "Croatia",
+      "sourceEconomy": "Croatia",
+      "iso3": "HRV",
+      "h1_2025": 21.8,
+      "h2_2025": 23.7,
+      "q1_2026": 26.1,
+      "q2_2026": 27.2
+    },
+    {
+      "economy": "Dominican Republic",
+      "sourceEconomy": "Dominican Republic",
+      "iso3": "DOM",
+      "h1_2025": 22,
+      "h2_2025": 22.7,
+      "q1_2026": 24.8,
+      "q2_2026": 25.8
+    },
+    {
+      "economy": "Uruguay",
+      "sourceEconomy": "Uruguay",
+      "iso3": "URY",
+      "h1_2025": 20.9,
+      "h2_2025": 22.5,
+      "q1_2026": 24.6,
+      "q2_2026": 25.7
+    },
+    {
+      "economy": "Colombia",
+      "sourceEconomy": "Colombia",
+      "iso3": "COL",
+      "h1_2025": 20.4,
+      "h2_2025": 22,
+      "q1_2026": 24.5,
+      "q2_2026": 25.9
+    },
+    {
+      "economy": "Lithuania",
+      "sourceEconomy": "Lithuania",
+      "iso3": "LTU",
+      "h1_2025": 21,
+      "h2_2025": 22.4,
+      "q1_2026": 24.3,
+      "q2_2026": 25.1
+    },
+    {
+      "economy": "Serbia",
+      "sourceEconomy": "Serbia",
+      "iso3": "SRB",
+      "h1_2025": 19.7,
+      "h2_2025": 21.5,
+      "q1_2026": 24.1,
+      "q2_2026": 25.3
+    },
+    {
+      "economy": "Jamaica",
+      "sourceEconomy": "Jamaica",
+      "iso3": "JAM",
+      "h1_2025": 22.2,
+      "h2_2025": 22.1,
+      "q1_2026": 24,
+      "q2_2026": 25
+    },
+    {
+      "economy": "Panama",
+      "sourceEconomy": "Panama",
+      "iso3": "PAN",
+      "h1_2025": 20.3,
+      "h2_2025": 21.5,
+      "q1_2026": 23.3,
+      "q2_2026": 24.2
+    },
+    {
+      "economy": "South Africa",
+      "sourceEconomy": "South Africa",
+      "iso3": "ZAF",
+      "h1_2025": 19.3,
+      "h2_2025": 21.1,
+      "q1_2026": 23.1,
+      "q2_2026": 23.9
+    },
+    {
+      "economy": "Chile",
+      "sourceEconomy": "Chile",
+      "iso3": "CHL",
+      "h1_2025": 19.6,
+      "h2_2025": 20.8,
+      "q1_2026": 22.7,
+      "q2_2026": 24
+    },
+    {
+      "economy": "Japan",
+      "sourceEconomy": "Japan",
+      "iso3": "JPN",
+      "h1_2025": 16.7,
+      "h2_2025": 19.1,
+      "q1_2026": 22.5,
+      "q2_2026": 24.7
+    },
+    {
+      "economy": "Bosnia and Herzegovina",
+      "sourceEconomy": "Bosnia And Herzegovina",
+      "iso3": "BIH",
+      "h1_2025": 18.2,
+      "h2_2025": 19.5,
+      "q1_2026": 22.1,
+      "q2_2026": 23.2
+    },
+    {
+      "economy": "Argentina",
+      "sourceEconomy": "Argentina",
+      "iso3": "ARG",
+      "h1_2025": 17.8,
+      "h2_2025": 19.6,
+      "q1_2026": 21.9,
+      "q2_2026": 23.4
+    },
+    {
+      "economy": "Malaysia",
+      "sourceEconomy": "Malaysia",
+      "iso3": "MYS",
+      "h1_2025": 18.3,
+      "h2_2025": 19.7,
+      "q1_2026": 21.8,
+      "q2_2026": 22.6
+    },
+    {
+      "economy": "Kuwait",
+      "sourceEconomy": "Kuwait",
+      "iso3": "KWT",
+      "h1_2025": 17.7,
+      "h2_2025": 19.1,
+      "q1_2026": 21.1,
+      "q2_2026": 22.6
+    },
+    {
+      "economy": "Greece",
+      "sourceEconomy": "Greece",
+      "iso3": "GRC",
+      "h1_2025": 17.7,
+      "h2_2025": 19.1,
+      "q1_2026": 20.8,
+      "q2_2026": 21.5
+    },
+    {
+      "economy": "Georgia",
+      "sourceEconomy": "Georgia",
+      "iso3": "GEO",
+      "h1_2025": 17.3,
+      "h2_2025": 18.2,
+      "q1_2026": 20.5,
+      "q2_2026": 21.6
+    },
+    {
+      "economy": "Philippines",
+      "sourceEconomy": "Philippines",
+      "iso3": "PHL",
+      "h1_2025": 17.1,
+      "h2_2025": 18.3,
+      "q1_2026": 20.1,
+      "q2_2026": 20.7
+    },
+    {
+      "economy": "Mexico",
+      "sourceEconomy": "Mexico",
+      "iso3": "MEX",
+      "h1_2025": 16.7,
+      "h2_2025": 17.8,
+      "q1_2026": 20.1,
+      "q2_2026": 21.4
+    },
+    {
+      "economy": "Ecuador",
+      "sourceEconomy": "Ecuador",
+      "iso3": "ECU",
+      "h1_2025": 17,
+      "h2_2025": 17.7,
+      "q1_2026": 19.5,
+      "q2_2026": 20.3
+    },
+    {
+      "economy": "Brazil",
+      "sourceEconomy": "Brazil",
+      "iso3": "BRA",
+      "h1_2025": 15.6,
+      "h2_2025": 17.1,
+      "q1_2026": 19.1,
+      "q2_2026": 20.2
+    },
+    {
+      "economy": "Moldova",
+      "sourceEconomy": "Moldova",
+      "iso3": "MDA",
+      "h1_2025": 16.6,
+      "h2_2025": 17,
+      "q1_2026": 18.5,
+      "q2_2026": 19.1
+    },
+    {
+      "economy": "Albania",
+      "sourceEconomy": "Albania",
+      "iso3": "ALB",
+      "h1_2025": 15.8,
+      "h2_2025": 16.5,
+      "q1_2026": 18.5,
+      "q2_2026": 19.2
+    },
+    {
+      "economy": "El Salvador",
+      "sourceEconomy": "El Salvador",
+      "iso3": "SLV",
+      "h1_2025": 14.6,
+      "h2_2025": 16.2,
+      "q1_2026": 18.3,
+      "q2_2026": 20.1
+    },
+    {
+      "economy": "Azerbaijan",
+      "sourceEconomy": "Azerbaijan",
+      "iso3": "AZE",
+      "h1_2025": 14.2,
+      "h2_2025": 15.5,
+      "q1_2026": 17.7,
+      "q2_2026": 18.7
+    },
+    {
+      "economy": "India",
+      "sourceEconomy": "India",
+      "iso3": "IND",
+      "h1_2025": 14.2,
+      "h2_2025": 15.7,
+      "q1_2026": 17.6,
+      "q2_2026": 18.5
+    },
+    {
+      "economy": "Romania",
+      "sourceEconomy": "Romania",
+      "iso3": "ROU",
+      "h1_2025": 15.3,
+      "h2_2025": 16.2,
+      "q1_2026": 17.5,
+      "q2_2026": 18
+    },
+    {
+      "economy": "Türkiye",
+      "sourceEconomy": "TŸrkiye",
+      "iso3": "TUR",
+      "h1_2025": 13.4,
+      "h2_2025": 14.6,
+      "q1_2026": 17.4,
+      "q2_2026": 18.9
+    },
+    {
+      "economy": "Mongolia",
+      "sourceEconomy": "Mongolia",
+      "iso3": "MNG",
+      "h1_2025": 12.6,
+      "h2_2025": 14.3,
+      "q1_2026": 16.7,
+      "q2_2026": 17.9
+    },
+    {
+      "economy": "China",
+      "sourceEconomy": "China",
+      "iso3": "CHN",
+      "h1_2025": 15.4,
+      "h2_2025": 16.3,
+      "q1_2026": 16.4,
+      "q2_2026": 17.5
+    },
+    {
+      "economy": "Guatemala",
+      "sourceEconomy": "Guatemala",
+      "iso3": "GTM",
+      "h1_2025": 13.7,
+      "h2_2025": 14.8,
+      "q1_2026": 16.4,
+      "q2_2026": 17.3
+    },
+    {
+      "economy": "Peru",
+      "sourceEconomy": "Peru",
+      "iso3": "PER",
+      "h1_2025": 13.4,
+      "h2_2025": 14.7,
+      "q1_2026": 16.4,
+      "q2_2026": 17.3
+    },
+    {
+      "economy": "Kazakhstan",
+      "sourceEconomy": "Kazakhstan",
+      "iso3": "KAZ",
+      "h1_2025": 12.7,
+      "h2_2025": 13.7,
+      "q1_2026": 15.9,
+      "q2_2026": 16.9
+    },
+    {
+      "economy": "Namibia",
+      "sourceEconomy": "Namibia",
+      "iso3": "NAM",
+      "h1_2025": 13,
+      "h2_2025": 13.8,
+      "q1_2026": 15.1,
+      "q2_2026": 15.4
+    },
+    {
+      "economy": "Libya",
+      "sourceEconomy": "Libya",
+      "iso3": "LBY",
+      "h1_2025": 12.7,
+      "h2_2025": 13.7,
+      "q1_2026": 15,
+      "q2_2026": 15.5
+    },
+    {
+      "economy": "Gabon",
+      "sourceEconomy": "Gabon",
+      "iso3": "GAB",
+      "h1_2025": 12.3,
+      "h2_2025": 13.4,
+      "q1_2026": 15,
+      "q2_2026": 15.7
+    },
+    {
+      "economy": "Botswana",
+      "sourceEconomy": "Botswana",
+      "iso3": "BWA",
+      "h1_2025": 12.8,
+      "h2_2025": 13.7,
+      "q1_2026": 14.8,
+      "q2_2026": 15
+    },
+    {
+      "economy": "Egypt",
+      "sourceEconomy": "Egypt",
+      "iso3": "EGY",
+      "h1_2025": 12.5,
+      "h2_2025": 13.4,
+      "q1_2026": 14.8,
+      "q2_2026": 15.5
+    },
+    {
+      "economy": "Nepal",
+      "sourceEconomy": "Nepal",
+      "iso3": "NPL",
+      "h1_2025": 12.3,
+      "h2_2025": 13,
+      "q1_2026": 14.2,
+      "q2_2026": 14.6
+    },
+    {
+      "economy": "Indonesia",
+      "sourceEconomy": "Indonesia",
+      "iso3": "IDN",
+      "h1_2025": 11.7,
+      "h2_2025": 12.7,
+      "q1_2026": 14.1,
+      "q2_2026": 14.8
+    },
+    {
+      "economy": "Honduras",
+      "sourceEconomy": "Honduras",
+      "iso3": "HND",
+      "h1_2025": 12.4,
+      "h2_2025": 13.1,
+      "q1_2026": 14,
+      "q2_2026": 14.5
+    },
+    {
+      "economy": "Senegal",
+      "sourceEconomy": "Senegal",
+      "iso3": "SEN",
+      "h1_2025": 12.4,
+      "h2_2025": 12.9,
+      "q1_2026": 13.9,
+      "q2_2026": 14.4
+    },
+    {
+      "economy": "Tunisia",
+      "sourceEconomy": "Tunisia",
+      "iso3": "TUN",
+      "h1_2025": 12.3,
+      "h2_2025": 12.7,
+      "q1_2026": 13.5,
+      "q2_2026": 13.9
+    },
+    {
+      "economy": "Algeria",
+      "sourceEconomy": "Algeria",
+      "iso3": "DZA",
+      "h1_2025": 11.3,
+      "h2_2025": 12,
+      "q1_2026": 13.2,
+      "q2_2026": 13.8
+    },
+    {
+      "economy": "Zambia",
+      "sourceEconomy": "Zambia",
+      "iso3": "ZMB",
+      "h1_2025": 11.7,
+      "h2_2025": 12.3,
+      "q1_2026": 13.1,
+      "q2_2026": 13.3
+    },
+    {
+      "economy": "Côte d’Ivoire",
+      "sourceEconomy": "Cote D'Ivoire",
+      "iso3": "CIV",
+      "h1_2025": 10.8,
+      "h2_2025": 11.7,
+      "q1_2026": 13.1,
+      "q2_2026": 13.7
+    },
+    {
+      "economy": "Bolivia",
+      "sourceEconomy": "Bolivia",
+      "iso3": "BOL",
+      "h1_2025": 10.9,
+      "h2_2025": 11.6,
+      "q1_2026": 12.7,
+      "q2_2026": 13.3
+    },
+    {
+      "economy": "Iran",
+      "sourceEconomy": "Iran",
+      "iso3": "IRN",
+      "h1_2025": 9.6,
+      "h2_2025": 10.7,
+      "q1_2026": 12.6,
+      "q2_2026": 12.8
+    },
+    {
+      "economy": "Iraq",
+      "sourceEconomy": "Iraq",
+      "iso3": "IRQ",
+      "h1_2025": 10.3,
+      "h2_2025": 11.2,
+      "q1_2026": 12.5,
+      "q2_2026": 13
+    },
+    {
+      "economy": "Thailand",
+      "sourceEconomy": "Thailand",
+      "iso3": "THA",
+      "h1_2025": 9.1,
+      "h2_2025": 10.7,
+      "q1_2026": 12.4,
+      "q2_2026": 13.4
+    },
+    {
+      "economy": "Paraguay",
+      "sourceEconomy": "Paraguay",
+      "iso3": "PRY",
+      "h1_2025": 10.1,
+      "h2_2025": 11,
+      "q1_2026": 12.2,
+      "q2_2026": 12.6
+    },
+    {
+      "economy": "Nicaragua",
+      "sourceEconomy": "Nicaragua",
+      "iso3": "NIC",
+      "h1_2025": 10,
+      "h2_2025": 10.7,
+      "q1_2026": 11.8,
+      "q2_2026": 12.5
+    },
+    {
+      "economy": "Morocco",
+      "sourceEconomy": "Morocco",
+      "iso3": "MAR",
+      "h1_2025": 10.5,
+      "h2_2025": 10.9,
+      "q1_2026": 11.7,
+      "q2_2026": 12
+    },
+    {
+      "economy": "Gambia",
+      "sourceEconomy": "Gambia",
+      "iso3": "GMB",
+      "h1_2025": 10.6,
+      "h2_2025": 10.9,
+      "q1_2026": 11.4,
+      "q2_2026": 11.5
+    },
+    {
+      "economy": "Pakistan",
+      "sourceEconomy": "Pakistan",
+      "iso3": "PAK",
+      "h1_2025": 9.7,
+      "h2_2025": 10.3,
+      "q1_2026": 11.4,
+      "q2_2026": 11.9
+    },
+    {
+      "economy": "Angola",
+      "sourceEconomy": "Angola",
+      "iso3": "AGO",
+      "h1_2025": 8.9,
+      "h2_2025": 9.7,
+      "q1_2026": 10.9,
+      "q2_2026": 11.4
+    },
+    {
+      "economy": "Madagascar",
+      "sourceEconomy": "Madagascar",
+      "iso3": "MDG",
+      "h1_2025": 8.9,
+      "h2_2025": 9.7,
+      "q1_2026": 10.9,
+      "q2_2026": 11.4
+    },
+    {
+      "economy": "Malawi",
+      "sourceEconomy": "Malawi",
+      "iso3": "MWI",
+      "h1_2025": 8.9,
+      "h2_2025": 9.7,
+      "q1_2026": 10.9,
+      "q2_2026": 11.4
+    },
+    {
+      "economy": "Mozambique",
+      "sourceEconomy": "Mozambique",
+      "iso3": "MOZ",
+      "h1_2025": 8.9,
+      "h2_2025": 9.7,
+      "q1_2026": 10.9,
+      "q2_2026": 11.4
+    },
+    {
+      "economy": "French Guiana",
+      "sourceEconomy": "French Guiana",
+      "iso3": "GUF",
+      "h1_2025": 8.3,
+      "h2_2025": 9,
+      "q1_2026": 10.3,
+      "q2_2026": 11.3
+    },
+    {
+      "economy": "Guyana",
+      "sourceEconomy": "Guyana",
+      "iso3": "GUY",
+      "h1_2025": 8.3,
+      "h2_2025": 9,
+      "q1_2026": 10.3,
+      "q2_2026": 11.3
+    },
+    {
+      "economy": "Suriname",
+      "sourceEconomy": "Suriname",
+      "iso3": "SUR",
+      "h1_2025": 8.3,
+      "h2_2025": 9,
+      "q1_2026": 10.3,
+      "q2_2026": 11.3
+    },
+    {
+      "economy": "Venezuela",
+      "sourceEconomy": "Venezuela",
+      "iso3": "VEN",
+      "h1_2025": 8.3,
+      "h2_2025": 9,
+      "q1_2026": 10.3,
+      "q2_2026": 11.3
+    },
+    {
+      "economy": "Benin",
+      "sourceEconomy": "Benin",
+      "iso3": "BEN",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Burkina Faso",
+      "sourceEconomy": "Burkina Faso",
+      "iso3": "BFA",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Ghana",
+      "sourceEconomy": "Ghana",
+      "iso3": "GHA",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Guinea",
+      "sourceEconomy": "Guinea",
+      "iso3": "GIN",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Guinea-Bissau",
+      "sourceEconomy": "Guinea-Bissau",
+      "iso3": "GNB",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Liberia",
+      "sourceEconomy": "Liberia",
+      "iso3": "LBR",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Mali",
+      "sourceEconomy": "Mali",
+      "iso3": "MLI",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Mauritania",
+      "sourceEconomy": "Mauritania",
+      "iso3": "MRT",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Niger",
+      "sourceEconomy": "Niger",
+      "iso3": "NER",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Nigeria",
+      "sourceEconomy": "Nigeria",
+      "iso3": "NGA",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Sierra Leone",
+      "sourceEconomy": "Sierra Leone",
+      "iso3": "SLE",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Togo",
+      "sourceEconomy": "Togo",
+      "iso3": "TGO",
+      "h1_2025": 8.7,
+      "h2_2025": 9.3,
+      "q1_2026": 10.1,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Myanmar",
+      "sourceEconomy": "Myanmar",
+      "iso3": "MMR",
+      "h1_2025": 8.4,
+      "h2_2025": 9.1,
+      "q1_2026": 10,
+      "q2_2026": 10.4
+    },
+    {
+      "economy": "Lesotho",
+      "sourceEconomy": "Lesotho",
+      "iso3": "LSO",
+      "h1_2025": 8.8,
+      "h2_2025": 9.1,
+      "q1_2026": 9.8,
+      "q2_2026": 9.9
+    },
+    {
+      "economy": "Belarus",
+      "sourceEconomy": "Belarus",
+      "iso3": "BLR",
+      "h1_2025": 7.6,
+      "h2_2025": 8.4,
+      "q1_2026": 9.6,
+      "q2_2026": 10.3
+    },
+    {
+      "economy": "Kyrgyzstan",
+      "sourceEconomy": "Kyrgyzstan",
+      "iso3": "KGZ",
+      "h1_2025": 7.6,
+      "h2_2025": 8.2,
+      "q1_2026": 9.5,
+      "q2_2026": 10
+    },
+    {
+      "economy": "Russia",
+      "sourceEconomy": "Russia",
+      "iso3": "RUS",
+      "h1_2025": 7.6,
+      "h2_2025": 8,
+      "q1_2026": 9.5,
+      "q2_2026": 9.9
+    },
+    {
+      "economy": "Ukraine",
+      "sourceEconomy": "Ukraine",
+      "iso3": "UKR",
+      "h1_2025": 9.1,
+      "h2_2025": 9,
+      "q1_2026": 9.4,
+      "q2_2026": 9.5
+    },
+    {
+      "economy": "Kenya",
+      "sourceEconomy": "Kenya",
+      "iso3": "KEN",
+      "h1_2025": 7.8,
+      "h2_2025": 8.1,
+      "q1_2026": 8.7,
+      "q2_2026": 8.9
+    },
+    {
+      "economy": "Cameroon",
+      "sourceEconomy": "Cameroon",
+      "iso3": "CMR",
+      "h1_2025": 7,
+      "h2_2025": 7.8,
+      "q1_2026": 8.7,
+      "q2_2026": 9.1
+    },
+    {
+      "economy": "Central African Republic",
+      "sourceEconomy": "Central African Republic",
+      "iso3": "CAF",
+      "h1_2025": 7,
+      "h2_2025": 7.8,
+      "q1_2026": 8.7,
+      "q2_2026": 9.1
+    },
+    {
+      "economy": "Chad",
+      "sourceEconomy": "Chad",
+      "iso3": "TCD",
+      "h1_2025": 7,
+      "h2_2025": 7.8,
+      "q1_2026": 8.7,
+      "q2_2026": 9.1
+    },
+    {
+      "economy": "Congo",
+      "sourceEconomy": "Congo",
+      "iso3": "COG",
+      "h1_2025": 7,
+      "h2_2025": 7.8,
+      "q1_2026": 8.7,
+      "q2_2026": 9.1
+    },
+    {
+      "economy": "DR Congo",
+      "sourceEconomy": "Congo (DRC)",
+      "iso3": "COD",
+      "h1_2025": 7,
+      "h2_2025": 7.8,
+      "q1_2026": 8.7,
+      "q2_2026": 9.1
+    },
+    {
+      "economy": "Haiti",
+      "sourceEconomy": "Haiti",
+      "iso3": "HTI",
+      "h1_2025": 7.1,
+      "h2_2025": 7.6,
+      "q1_2026": 8.5,
+      "q2_2026": 8.9
+    },
+    {
+      "economy": "Zimbabwe",
+      "sourceEconomy": "Zimbabwe",
+      "iso3": "ZWE",
+      "h1_2025": 6.9,
+      "h2_2025": 7.6,
+      "q1_2026": 8.5,
+      "q2_2026": 8.9
+    },
+    {
+      "economy": "Bangladesh",
+      "sourceEconomy": "Bangladesh",
+      "iso3": "BGD",
+      "h1_2025": 6.5,
+      "h2_2025": 7.1,
+      "q1_2026": 7.8,
+      "q2_2026": 8
+    },
+    {
+      "economy": "Laos",
+      "sourceEconomy": "Laos",
+      "iso3": "LAO",
+      "h1_2025": 6,
+      "h2_2025": 6.7,
+      "q1_2026": 7.8,
+      "q2_2026": 8.4
+    },
+    {
+      "economy": "Papua New Guinea",
+      "sourceEconomy": "Papua New Guinea",
+      "iso3": "PNG",
+      "h1_2025": 7.2,
+      "h2_2025": 7.3,
+      "q1_2026": 7.7,
+      "q2_2026": 7.6
+    },
+    {
+      "economy": "Burundi",
+      "sourceEconomy": "Burundi",
+      "iso3": "BDI",
+      "h1_2025": 6.4,
+      "h2_2025": 6.8,
+      "q1_2026": 7.6,
+      "q2_2026": 8
+    },
+    {
+      "economy": "Eritrea",
+      "sourceEconomy": "Eritrea",
+      "iso3": "ERI",
+      "h1_2025": 6.4,
+      "h2_2025": 6.8,
+      "q1_2026": 7.6,
+      "q2_2026": 8
+    },
+    {
+      "economy": "Ethiopia",
+      "sourceEconomy": "Ethiopia",
+      "iso3": "ETH",
+      "h1_2025": 6.4,
+      "h2_2025": 6.8,
+      "q1_2026": 7.6,
+      "q2_2026": 8
+    },
+    {
+      "economy": "Somalia",
+      "sourceEconomy": "Somalia",
+      "iso3": "SOM",
+      "h1_2025": 6.4,
+      "h2_2025": 6.8,
+      "q1_2026": 7.6,
+      "q2_2026": 8
+    },
+    {
+      "economy": "South Sudan",
+      "sourceEconomy": "South Sudan",
+      "iso3": "SSD",
+      "h1_2025": 6.4,
+      "h2_2025": 6.8,
+      "q1_2026": 7.6,
+      "q2_2026": 8
+    },
+    {
+      "economy": "Sudan",
+      "sourceEconomy": "Sudan",
+      "iso3": "SDN",
+      "h1_2025": 6.4,
+      "h2_2025": 6.8,
+      "q1_2026": 7.6,
+      "q2_2026": 8
+    },
+    {
+      "economy": "Tanzania",
+      "sourceEconomy": "Tanzania",
+      "iso3": "TZA",
+      "h1_2025": 6.4,
+      "h2_2025": 6.8,
+      "q1_2026": 7.6,
+      "q2_2026": 8
+    },
+    {
+      "economy": "Uganda",
+      "sourceEconomy": "Uganda",
+      "iso3": "UGA",
+      "h1_2025": 6.4,
+      "h2_2025": 6.8,
+      "q1_2026": 7.6,
+      "q2_2026": 8
+    },
+    {
+      "economy": "Syria",
+      "sourceEconomy": "Syria",
+      "iso3": "SYR",
+      "h1_2025": 6.7,
+      "h2_2025": 7.1,
+      "q1_2026": 7.5,
+      "q2_2026": 7.4
+    },
+    {
+      "economy": "Armenia",
+      "sourceEconomy": "Armenia",
+      "iso3": "ARM",
+      "h1_2025": 6.2,
+      "h2_2025": 6.6,
+      "q1_2026": 7.4,
+      "q2_2026": 7.7
+    },
+    {
+      "economy": "Sri Lanka",
+      "sourceEconomy": "Sri Lanka",
+      "iso3": "LKA",
+      "h1_2025": 6.2,
+      "h2_2025": 6.6,
+      "q1_2026": 7.3,
+      "q2_2026": 7.6
+    },
+    {
+      "economy": "Uzbekistan",
+      "sourceEconomy": "Uzbekistan",
+      "iso3": "UZB",
+      "h1_2025": 5.7,
+      "h2_2025": 6.3,
+      "q1_2026": 7.2,
+      "q2_2026": 7.6
+    },
+    {
+      "economy": "Rwanda",
+      "sourceEconomy": "Rwanda",
+      "iso3": "RWA",
+      "h1_2025": 6,
+      "h2_2025": 6.3,
+      "q1_2026": 7.2,
+      "q2_2026": 7.6
+    },
+    {
+      "economy": "Cuba",
+      "sourceEconomy": "Cuba",
+      "iso3": "CUB",
+      "h1_2025": 5.7,
+      "h2_2025": 6.1,
+      "q1_2026": 6.7,
+      "q2_2026": 6.8
+    },
+    {
+      "economy": "Afghanistan",
+      "sourceEconomy": "Afghanistan",
+      "iso3": "AFG",
+      "h1_2025": 5.1,
+      "h2_2025": 5.6,
+      "q1_2026": 6.1,
+      "q2_2026": 6.3
+    },
+    {
+      "economy": "Tajikistan",
+      "sourceEconomy": "Tajikistan",
+      "iso3": "TJK",
+      "h1_2025": 5.1,
+      "h2_2025": 5.6,
+      "q1_2026": 6.1,
+      "q2_2026": 6.3
+    },
+    {
+      "economy": "Turkmenistan",
+      "sourceEconomy": "Turkmenistan",
+      "iso3": "TKM",
+      "h1_2025": 5.1,
+      "h2_2025": 5.6,
+      "q1_2026": 6.1,
+      "q2_2026": 6.3
+    },
+    {
+      "economy": "Cambodia",
+      "sourceEconomy": "Cambodia",
+      "iso3": "KHM",
+      "h1_2025": 4.6,
+      "h2_2025": 5.1,
+      "q1_2026": 5.7,
+      "q2_2026": 6.1
+    }
+  ],
+  "sourceRevision": "507c31611c2af77abf44de43036f3ea1d599c248",
+  "sourceVerifiedOn": "2026-12-12"
+}

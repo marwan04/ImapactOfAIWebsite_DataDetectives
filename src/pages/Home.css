@@ -205,3 +205,10 @@
     gap: 0.6rem;
   }
 }
+
+/* Three visualization cards on wider screens; keep tablet/mobile layouts readable. */
+@media (min-width: 1050px) {
+  .visualization-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
