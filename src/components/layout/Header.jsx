@@ -4,6 +4,7 @@ function Header() {
   const visualizationUrl = `${import.meta.env.BASE_URL}?page=visualization01`;
   const visualization02Url = `${import.meta.env.BASE_URL}?page=visualization02`;
   const visualization03Url = `${import.meta.env.BASE_URL}?page=visualization03`;
+  const visualization03Url = `${import.meta.env.BASE_URL}?page=visualization03`;
   const currentPage = new URLSearchParams(window.location.search).get('page');
   const isVisualization = currentPage === 'visualization01' || currentPage === 'visualization02' || currentPage === 'visualization03';
 
